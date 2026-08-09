@@ -159,18 +159,84 @@ def generate_ai_commit_message():
         console.print(f"[bold red]Orbit AI Error:[/bold red] {e}")
         return None
 
+def _get_staged_files():
+    res = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True)
+    return [f.strip() for f in res.stdout.splitlines() if f.strip()]
+
+def _get_unstaged_files():
+    res = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True)
+    files = []
+    for line in res.stdout.splitlines():
+        line = line.strip()
+        if line:
+            # Format: XY filename -> take filename part
+            parts = line.split(maxsplit=1)
+            if len(parts) > 1:
+                files.append(parts[1].strip())
+    return files
+
+def _stage_selected_files(selection, unstaged):
+    """Processes interactive user selection to stage specific files."""
+    if selection.lower() == 'c':
+        console.print("[bold red]Commit cancelled.[/bold red]")
+        return False
+
+    if selection.lower() == 'a':
+        run_command(["git", "add", "."])
+        console.print("[bold green]✔ Staged all changes.[/bold green]")
+        return True
+
+    indices = selection.split()
+    selected_files = [
+        unstaged[int(idx) - 1] for idx in indices 
+        if idx.isdigit() and 1 <= int(idx) <= len(unstaged)
+    ]
+
+    if selected_files and run_command(["git", "add"] + selected_files):
+        console.print(f"[bold green]✔ Staged {len(selected_files)} file(s): {', '.join(selected_files)}[/bold green]")
+        return True
+
+    console.print("[bold red]Invalid selection. Commit cancelled.[/bold red]")
+    return False
+
+def _check_and_stage_files():
+    """Ensure at least one file is staged before committing. If not, prompt user to select files."""
+    if _get_staged_files():
+        return True
+
+    unstaged = _get_unstaged_files()
+    if not unstaged:
+        console.print("[bold yellow]No changes detected in repository to commit.[/bold yellow]")
+        return False
+
+    console.print("\n[bold yellow]⚠️ No changes are currently staged for commit.[/bold yellow]")
+    console.print("[bold cyan]Which files would you like to stage?[/bold cyan]")
+    console.print("  [bold green]a[/bold green] - Stage All Files (git add .)")
+    for i, file_path in enumerate(unstaged, 1):
+        console.print(f"  [bold green]{i}[/bold green] - {file_path}")
+
+    selection = Prompt.ask("\nEnter file numbers separated by spaces (or 'a' for all, 'c' to cancel)", default="a").strip()
+    return _stage_selected_files(selection, unstaged)
+
 def _commit_with_ai():
     """Handles AI-assisted git commit."""
+    if not _check_and_stage_files():
+        return
+
     ai_msg = generate_ai_commit_message()
     if ai_msg:
         console.print(Panel(f"[bold green]Suggested Commit Message:[/bold green]\n\n[bold white]{ai_msg}[/bold white]", title="[bold cyan]Orbit AI Suggestion[/bold cyan]", border_style="cyan"))
         use_ai = Prompt.ask("Use this commit message?", choices=["y", "n", "edit"], default="y").lower()
+        committed = False
         if use_ai == "y":
-            run_command(["git", "commit", "-m", ai_msg])
+            committed = run_command(["git", "commit", "-m", ai_msg])
         elif use_ai == "edit":
             custom_msg = Prompt.ask("Edit commit message", default=ai_msg).strip()
             if custom_msg:
-                run_command(["git", "commit", "-m", custom_msg])
+                committed = run_command(["git", "commit", "-m", custom_msg])
+        
+        if committed:
+            console.print(Panel("[bold green]✔ Commit Created Successfully! 🎉[/bold green]", border_style="green"))
     else:
         _commit_manually()
 
@@ -178,9 +244,31 @@ def _commit_manually():
     """Handles manual git commit."""
     msg = Prompt.ask("Enter commit message manually").strip()
     if msg:
-        run_command(["git", "commit", "-m", msg])
+        if run_command(["git", "commit", "-m", msg]):
+            console.print(Panel("[bold green]✔ Commit Created Successfully! 🎉[/bold green]", border_style="green"))
     else:
         console.print("[bold red]Commit aborted: Empty commit message.[/bold red]")
+
+def _handle_git_choice(choice):
+    """Executes selected option from git menu."""
+    if choice == "1":
+        run_command(["git", "status"])
+    elif choice == "2":
+        if run_command(["git", "add", "."]):
+            console.print(Panel("[bold green]✔ All files staged successfully! (git add .)[/bold green]", border_style="green"))
+    elif choice == "3":
+        _commit_with_ai()
+    elif choice == "4":
+        _commit_manually()
+    elif choice == "5":
+        if run_command(["git", "add", "."]):
+            console.print(Panel("[bold green]✔ All changes auto-staged.[/bold green]", border_style="green"))
+        _commit_with_ai()
+    elif choice == "6":
+        if run_command(["git", "push"]):
+            console.print(Panel("[bold green]🚀 Push Successful! All changes pushed to GitHub origin/main. 🎉[/bold green]", border_style="green"))
+        else:
+            console.print(Panel("[bold red]❌ Git Push Failed. Check internet connection or authentication.[/bold red]", border_style="red"))
 
 def git_menu():
     """Git management menu with Orbit AI assistance."""
@@ -200,23 +288,9 @@ def git_menu():
         console.print(table)
         choice = Prompt.ask("Select an option", choices=["1", "2", "3", "4", "5", "6", "7"])
         
-        if choice == "1":
-            run_command(["git", "status"])
-        elif choice == "2":
-            run_command(["git", "add", "."])
-            console.print("[bold green]✔ Added all changes to staging area.[/bold green]")
-        elif choice == "3":
-            _commit_with_ai()
-        elif choice == "4":
-            _commit_manually()
-        elif choice == "5":
-            run_command(["git", "add", "."])
-            console.print("[bold green]✔ Staged all changes.[/bold green]")
-            _commit_with_ai()
-        elif choice == "6":
-            run_command(["git", "push"])
-        elif choice == "7":
+        if choice == "7":
             break
+        _handle_git_choice(choice)
 
 def _try_kill_listening_process(port: int):
     """Attempt to terminate process bound to specified port on Windows."""

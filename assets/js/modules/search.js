@@ -28,7 +28,7 @@ let searchableContent = [
     { title: 'Projects', description: 'CodePilot AI IDE, Research projects', link: '#projects' },
     { title: 'Certifications', description: 'Professional certifications and courses', link: '#certifications' },
     { title: 'Skills', description: 'Programming languages and technical skills', link: '#skills' },
-    { title: 'Contact', description: 'Get in touch via email or social media', link: 'contact.html' },
+    { title: 'Contact', description: 'Get in touch via email or social media', link: 'contact' },
     { title: 'Resume', description: 'Download resume PDF file', link: 'assets/docs/kumar-sreyan-pattanayak-resume.pdf' },
     { title: 'Download Resume', description: 'Download Kumar Sreyan Pattanayak resume PDF', link: 'assets/docs/kumar-sreyan-pattanayak-resume.pdf' },
     { title: 'CV', description: 'Curriculum Vitae - Resume PDF download', link: 'assets/docs/kumar-sreyan-pattanayak-resume.pdf' },
@@ -157,7 +157,7 @@ function renderSuggestions() {
     searchResults.innerHTML = html;
     searchResults.querySelectorAll('.search-suggestion').forEach(btn => {
         btn.addEventListener('click', () => {
-            const q = btn.getAttribute('data-q');
+            const q = btn.dataset.q;
             searchModalInput.value = q;
             doSearch(q);
         });
@@ -179,7 +179,7 @@ function handleLinkNavigation(link, query) {
         tempLink.style.display = 'none';
         document.body.appendChild(tempLink);
         tempLink.click();
-        document.body.removeChild(tempLink);
+        tempLink.remove();
     } else {
         window.location.href = link;
     }
@@ -226,7 +226,7 @@ function doSearch(query) {
     // Click handlers
     searchResults.querySelectorAll('.search-result-item').forEach(el => {
         el.addEventListener('click', () => {
-            const link = el.getAttribute('data-link');
+            const link = el.dataset.link;
             handleLinkNavigation(link, query);
         });
     });
@@ -264,8 +264,7 @@ export function closeSearchModal() {
     searchModalOverlay.classList.remove('active');
 
     setTimeout(() => {
-        searchModal.classList.remove('active');
-        searchModal.classList.remove('closing');
+        searchModal.classList.remove('active', 'closing');
         document.body.style.overflow = '';
         document.documentElement.style.overflow = ''; // Restore html scroll
         searchModalInput.value = '';
@@ -441,7 +440,7 @@ function showDesktopSearchResults(query, container) {
     container.querySelectorAll('.desktop-search-result-item').forEach(el => {
         el.addEventListener('click', (e) => {
             e.stopPropagation();
-            const link = el.getAttribute('data-link');
+            const link = el.dataset.link;
             addRecentSearch(query);
             handleLinkNavigation(link, query);
             container.classList.remove('active');
@@ -521,7 +520,7 @@ export function initSearch() {
             } else if (e.key === 'Enter') {
                 const active = items[currentResultIndex] || items[0];
                 if (active) {
-                    const link = active.getAttribute('data-link');
+                    const link = active.dataset.link;
                     handleLinkNavigation(link, searchModalInput.value.trim());
                 }
             }
@@ -537,7 +536,7 @@ export function initSearch() {
 
     // Escape key to close
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && searchModal && searchModal.classList.contains('active')) {
+        if (e.key === 'Escape' && searchModal?.classList.contains('active')) {
             closeSearchModal();
         }
     });
@@ -602,7 +601,7 @@ export function initSearch() {
 
                 if (items.length > 0) {
                     const active = items[currentDesktopResultIndex] || items[0];
-                    const link = active.getAttribute('data-link');
+                    const link = active.dataset.link;
                     addRecentSearch(query);
                     handleLinkNavigation(link, query);
                     resultsContainer.classList.remove('active');

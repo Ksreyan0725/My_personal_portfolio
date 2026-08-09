@@ -63,17 +63,18 @@
             "name": "Projects",
             "short_name": "Projects",
             "description": "View my projects",
-            "url": "/My_personal_portfolio/#projects",
+            "url": "/My_personal_portfolio/contact",
             "icons": [
                 {
-                    "src": "assets/icons/project.webp",
-                    "sizes": "96x96"
+                    "src": "assets/icons/contact.webp",
+                    "sizes": "96x96",
+                    "type": "image/webp"
                 }
             ]
         }
     ],
     "share_target": {
-        "action": "/My_personal_portfolio/contact.html",
+        "action": "/My_personal_portfolio/contact",
         "method": "GET",
         "enctype": "application/x-www-form-urlencoded",
         "params": {

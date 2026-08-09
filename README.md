@@ -1,137 +1,144 @@
-﻿# 💼 Kumar Sreyan Pattanayak - Personal Portfolio
+# 💼 Kumar Sreyan Pattanayak - Personal Portfolio
 
-A modern, accessible, and high-performance personal portfolio website built with HTML5, CSS3, and JavaScript. This project showcases my skills, projects, and professional journey.
+A modern, accessible, and high-performance personal portfolio website built with HTML5, Vanilla CSS3, and Modular ES6 JavaScript. This project showcases my skills, software engineering projects, and professional journey.
 
-🌐 Visit here: https://ksreyan0725.github.io/My_personal_portfolio/ 
+🌐 Live Site: [https://ksreyan0725.github.io/My_personal_portfolio/](https://ksreyan0725.github.io/My_personal_portfolio/)
+
 ---
 
 ## 📋 Project Overview
 
-This portfolio website is designed to be fast, accessible, and user-friendly. It features a clean, modern design with smooth animations and transitions. The site is fully responsive and works seamlessly across all devices and screen sizes.
+This portfolio website is designed to be fast, accessible, and user-friendly. It features a clean, modern Glass-Neumorphism Hybrid aesthetic with smooth animations and depth effects. The site is fully responsive and works seamlessly across mobile, tablet, and desktop viewports.
 
 Hosted on GitHub Pages with automatic deployment.
+
+---
 
 ## ✨ Key Features
 
 ### 📱 Progressive Web App (PWA)
-The website is built as a Progressive Web App, meaning it can be installed as a native application on both mobile and desktop devices. Features include:
-- Smart Install System: Dedicated install section in Settings Panel with automatic platform detection
-- Update Notifications: Automatic alerts when a new version is available
-- Offline Support: Service Worker enables offline browsing with intelligent caching
-- App-like Experience: Runs in standalone mode without browser UI when installed
-- Cross-Platform: Works on iOS, Android, Windows, macOS, and Linux
 
-### 🎨 User Experience Enhancements
-- Dark/Light Theme Toggle: Persistent theme preference with smooth transitions
-- Smooth Scrolling: Enhanced navigation with scroll-to-section functionality
-- Interactive Elements: Hover effects, animations, and micro-interactions
-- Responsive Design: Optimized layouts for mobile, tablet, and desktop
-- Settings Panel: Centralized control for theme, PWA installation, and preferences
-- Mobile Sidebar: Swipe-enabled navigation with gesture support
-- Search Functionality: Quick search across projects and content
+The website is built as a Progressive Web App, enabling it to be installed natively on mobile and desktop:
+
+- **Smart Install System**: Centralized install section in Settings Panel with automatic platform detection
+- **Update Notifications**: Automatic alerts when a new version is available
+- **Offline Support**: Service Worker enables offline browsing with intelligent caching
+- **Standalone Mode**: Runs in native standalone window without browser UI when installed
+- **Cross-Platform**: Tested on Android, iOS, Windows, macOS, and Linux
+
+### 🎨 User Experience & Design System
+
+- **Glass-Neumorphism Hybrid**: Sunken trench tracks combined with 3D floating capsule knobs and frosted glass elements
+- **Dark/Light Theme System**: Persistent data-attribute driven theme preference with smooth transitions
+- **Mobile Sidebar Navigation**: Touch and swipe-enabled side menu with gesture support and smooth spring physics
+- **Centralized Settings Panel**: Drag-to-dismiss sheet for theme, Night Light tint, and PWA installation
+- **Instant Client-side Search**: Multi-index search overlay for fast navigation across projects and sections
 
 ### ♿ Accessibility
-- Semantic HTML5 structure for better screen reader support
-- ARIA labels and roles for improved navigation
-- Keyboard navigation support throughout the site
-- High contrast ratios for text readability
-- Focus indicators for interactive elements
+
+- Semantic HTML5 structure for optimal screen reader support
+- High contrast WCAG AAA compliant text styling across light and dark modes
+- Full keyboard navigation support and focus indicators
 
 ### 🔍 Search Engine Optimization (SEO)
-- Optimized meta tags and descriptions
-- Structured data markup
-- Fast page load times
-- Mobile-first indexing ready
+
+- Comprehensive meta tags, Open Graph, and Twitter Cards
+- Schema.org JSON-LD Person structured data for search engine Knowledge Graph indexing
+- Clean extensionless URLs for optimal URL structure
+
+---
 
 ## 🛠️ Technology Stack
 
-- Frontend: HTML5, CSS3, JavaScript (ES6+)
-- PWA: Service Workers, Web App Manifest
-- Architecture: Modular ES6 modules for better performance
-- Hosting: GitHub Pages
-- Version Control: Git
+- **Frontend**: Core HTML5, Vanilla CSS3, ES6+ JavaScript
+- **PWA**: Service Workers, Web App Manifest
+- **Architecture**: Modular ES6 modules for optimized performance
+- **Hosting**: GitHub Pages
 
-### 🏗️ Modular JavaScript Architecture (New in v3.3)
-The codebase uses a modern modular architecture with 10 focused ES6 modules:
-- `preloader.js` - FOUC prevention & early initialization
+### 🏗️ Modular JavaScript Architecture
+
+The codebase uses a clean modular architecture:
+
+- `preloader.js` - Preloader initialization & LCP optimization
 - `utils.js` - Shared utilities & helper functions
-- `theme.js` - Complete theme management system
-- `sidebar.js` - Mobile sidebar with swipe gestures
-- `settings.js` - Settings panel & user preferences
-- `search.js` - Search functionality & indexing
-- `pwa.js` - PWA installation & management
+- `theme.js` - Data-attribute theme management
+- `sidebar.js` - Mobile sidebar with touch & swipe gesture detection
+- `settings.js` - Settings panel, swipe-to-close & Night Light tint
+- `search.js` - Search functionality & index builder
+- `pwa.js` - Service worker lifecycle & PWA prompt
 - `navigation.js` - Active navigation & scroll observers
-- `features.js` - Skill bars, projects, accessibility
-- `security.js` - Link validation & security features
+- `features.js` - Interactive skill bars, projects, copy links
+- `security.js` - Input safety & link validation
+
+---
 
 ## 📁 Project Structure
 
-```
+```text
 My_personal_portfolio/
 |-- assets/
-    |-- css/
-    |   |-- contact.css
-    |   |-- core.css
-    |   |-- install-button.css
-    |   |-- navigation.css
-    |   |-- preloader.css
-    |   |-- print.css
-    |   |-- responsive.css
-    |   |-- search.css
-    |   |-- settings-fix.css
-    |   |-- settings.css
-    |   |-- sidebar.css
-    |   |-- skeleton.css
-    |   |-- theme-schedule.css
-    |-- docs/
-    |   |-- kumar-sreyan-pattanayak-resume.pdf
-    |   |-- systemic-failures-in-india-copy.pdf
-    |-- icons/
-    |-- images/
-    |-- js/
-    |   |-- modules/
-    |       |-- features.js
-    |       |-- navigation.js
-    |       |-- preloader.js
-    |       |-- pwa.js
-    |       |-- search.js
-    |       |-- security.js
-    |       |-- settings.js
-    |       |-- sidebar.js
-    |       |-- theme.js
-    |       |-- utils.js
-    |   |-- constants.js
-    |   |-- contact.js
-    |   |-- main.js
-    |   |-- theme-schedule.js
+|   |-- css/
+|   |   |-- contact.css
+|   |   |-- core.css
+|   |   |-- install-button.css
+|   |   |-- navigation.css
+|   |   |-- preloader.css
+|   |   |-- print.css
+|   |   |-- responsive.css
+|   |   |-- search.css
+|   |   |-- settings.css
+|   |   |-- sidebar.css
+|   |   |-- skeleton.css
+|   |   |-- theme-schedule.css
+|   |-- docs/
+|   |-- icons/
+|   |-- images/
+|   |-- js/
+|       |-- modules/
+|       |   |-- features.js
+|       |   |-- navigation.js
+|       |   |-- preloader.js
+|       |   |-- pwa.js
+|       |   |-- search.js
+|       |   |-- security.js
+|       |   |-- settings.js
+|       |   |-- sidebar.js
+|       |   |-- theme.js
+|       |   |-- utils.js
+|       |-- constants.js
+|       |-- contact.js
+|       |-- main.js
 |-- pages/
-    |-- 404.html
-    |-- maintenance.html
-    |-- pdf-viewer.html
-    |-- thank-you.html
+|   |-- 404.html
+|   |-- maintenance.html
+|   |-- pdf-viewer.html
+|   |-- thank-you.html
 |-- contact.html
+|-- DESIGN.md
 |-- DOCUMENTATION.md
+|-- DOMAIN_MIGRATION_TASK.md
 |-- index.html
 |-- manifest.json
-|-- purgecss.config.js
 |-- README.md
 |-- robots.txt
 |-- sitemap.xml
 |-- sw.js
 ```
 
-## 🧪 Testing
+---
 
-The website has been tested across:
-- Browsers: Chrome, Firefox, Safari, Edge
-- Devices: Desktop, Tablet, Mobile
-- Screen Sizes: 320px to 4K displays
-- Accessibility: WCAG 2.1 Level AA compliance
-- Performance: Lighthouse scores 90+ across all metrics
+## 🧪 Testing & Verification
+
+The website has been thoroughly tested across:
+
+- **Browsers**: Chrome, Firefox, Safari, Edge
+- **Devices**: Desktop, Tablet, Mobile (iOS & Android)
+- **Viewports**: 320px to 4K displays
+- **Accessibility**: WCAG 2.1 Level AA/AAA contrast compliance
 
 ---
 
-📚 For detailed version history and features, see [DOCUMENTATION.md](DOCUMENTATION.md)
+📚 For version history and architectural details, see [DOCUMENTATION.md](DOCUMENTATION.md) and [DESIGN.md](DESIGN.md).
 
 ## 📄 License
 
@@ -139,6 +146,4 @@ This project is distributed under the MIT License.
 
 ---
 
-Made with ❤️ by **Kumar Sreyan Pattanayak**  
-📌 Version: 3.5  
-📅 Last Updated: 18 December 2025
+Made with ❤️ by **Kumar Sreyan Pattanayak**
