@@ -119,16 +119,19 @@ class MobileSidebarSwipe {
 
         if (this.sidebar) this.sidebar.style.transition = 'none';
         if (this.pageWrapper) this.pageWrapper.style.transition = 'none';
-        if (this.navbar) this.navbar.style.transition = 'none';
+        // NOTE: Do NOT touch navbar transition — CSS body.sidebar-open handles it without jitter
         if (this.noticeBanner) this.noticeBanner.style.transition = 'none';
+    }
+
+    isSettingsPanelActive() {
+        return document.getElementById('settingsPanel')?.classList.contains('active') ?? false;
     }
 
     handleTouchMove(e) {
         if (!this.isSwiping || !this.isMobile()) return;
 
         // Disable sidebar swipe if settings panel is open
-        const settingsPanel = document.getElementById('settingsPanel');
-        if (settingsPanel && settingsPanel.classList.contains('active')) {
+        if (this.isSettingsPanelActive()) {
             this.isSwiping = false;
             this.resetSwipe();
             return;
@@ -172,53 +175,61 @@ class MobileSidebarSwipe {
         }
     }
 
-    handleTouchEnd(e) {
-        if (!this.isSwiping || !this.isMobile()) return;
-
-        // Disable sidebar swipe if settings panel is open
-        const settingsPanel = document.getElementById('settingsPanel');
-        if (settingsPanel && settingsPanel.classList.contains('active')) {
-            this.isSwiping = false;
-            this.resetSwipe();
-            return;
-        }
-
+    clearSwipeTransitions() {
         if (this.sidebar) this.sidebar.style.transition = '';
         if (this.pageWrapper) this.pageWrapper.style.transition = '';
-        if (this.navbar) this.navbar.style.transition = '';
+        // NOTE: Do NOT reset navbar transition — CSS handles it
         if (this.noticeBanner) this.noticeBanner.style.transition = '';
+    }
 
-        const deltaX = this.currentX - this.startX;
-        const deltaY = this.currentY - this.startY;
-        const isHorizontalEnough = Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
-
-        if (isHorizontalEnough) {
-            const progress = !this.isOpen
-                ? Math.min(deltaX / this.sidebarWidth, 1)
-                : Math.max(1 + (deltaX / this.sidebarWidth), 0);
-
-            const shouldToggle =
-                progress > 0.25 ||
-                Math.abs(this.velocity) > this.config.velocityThreshold;
-
-            if (!this.isOpen && deltaX > this.config.swipeThreshold && shouldToggle) {
-                this.open();
-            } else if (this.isOpen && deltaX < -this.config.swipeThreshold && shouldToggle) {
-                this.close();
-            } else {
-                this.resetSwipe();
-            }
-        }
-
-        this.isSwiping = false;
-
+    clearSwipeTransforms() {
         if (this.sidebar) {
             this.sidebar.style.transform = '';
             this.sidebar.style.boxShadow = '';
         }
         if (this.pageWrapper) this.pageWrapper.style.transform = '';
+        // Navbar: clear inline transform; CSS body.sidebar-open state handles positioning
         if (this.navbar) this.navbar.style.transform = '';
         if (this.noticeBanner) this.noticeBanner.style.transform = '';
+    }
+
+    resolveSwipeAction(deltaX, deltaY) {
+        const isHorizontalEnough = Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
+        if (!isHorizontalEnough) return;
+
+        const progress = !this.isOpen
+            ? Math.min(deltaX / this.sidebarWidth, 1)
+            : Math.max(1 + (deltaX / this.sidebarWidth), 0);
+
+        const shouldToggle = progress > 0.25 || Math.abs(this.velocity) > this.config.velocityThreshold;
+
+        if (!this.isOpen && deltaX > this.config.swipeThreshold && shouldToggle) {
+            this.open();
+        } else if (this.isOpen && deltaX < -this.config.swipeThreshold && shouldToggle) {
+            this.close();
+        } else {
+            this.resetSwipe();
+        }
+    }
+
+    handleTouchEnd(e) {
+        if (!this.isSwiping || !this.isMobile()) return;
+
+        // Disable sidebar swipe if settings panel is open
+        if (this.isSettingsPanelActive()) {
+            this.isSwiping = false;
+            this.resetSwipe();
+            return;
+        }
+
+        this.clearSwipeTransitions();
+
+        const deltaX = this.currentX - this.startX;
+        const deltaY = this.currentY - this.startY;
+        this.resolveSwipeAction(deltaX, deltaY);
+
+        this.isSwiping = false;
+        this.clearSwipeTransforms();
     }
 
     updateSwipeProgress(progress, deltaX) {
@@ -246,27 +257,16 @@ class MobileSidebarSwipe {
 
         const updateTransform = (element) => {
             if (!element) return;
-            // Preserve navbar centering (-50%) while applying swipe transform
-            const isNavbar = element === this.navbar;
             if (!this.isOpen) {
-                const translateX = progress * this.sidebarWidth;
-                if (isNavbar) {
-                    element.style.transform = `translate(calc(-50% + ${translateX}px), 0)`;
-                } else {
-                    element.style.transform = `translateX(${translateX}px)`;
-                }
+                element.style.transform = `translateX(${progress * this.sidebarWidth}px)`;
             } else {
-                const translateX = this.sidebarWidth + deltaX;
-                if (isNavbar) {
-                    element.style.transform = `translate(calc(-50% + ${translateX}px), 0)`;
-                } else {
-                    element.style.transform = `translateX(${translateX}px)`;
-                }
+                element.style.transform = `translateX(${this.sidebarWidth + deltaX}px)`;
             }
         };
 
         updateTransform(this.pageWrapper);
-        updateTransform(this.navbar);
+        // Navbar is intentionally excluded — CSS body.sidebar-open nav handles its position
+        // to avoid conflicting with the fixed translateX(-50%) centering transform
         updateTransform(this.noticeBanner);
 
         if (this.overlay) {
@@ -283,9 +283,14 @@ class MobileSidebarSwipe {
         this.overlay?.classList.add('active');
         document.body.classList.add('sidebar-open');
 
+        // Lock main page scroll while sidebar is open
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
         // Clear any lingering inline transforms
         if (this.sidebar) this.sidebar.style.transform = '';
         if (this.pageWrapper) this.pageWrapper.style.transform = '';
+        // Navbar: clear any accidental inline transform so CSS body.sidebar-open takes over cleanly
         if (this.navbar) this.navbar.style.transform = '';
         if (this.noticeBanner) this.noticeBanner.style.transform = '';
 
@@ -300,6 +305,10 @@ class MobileSidebarSwipe {
         this.overlay?.classList.remove('active');
         document.body.classList.remove('sidebar-open');
 
+        // Restore main page scroll
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+
         // Explicitly clear all inline transforms to prevent blank screen
         if (this.sidebar) {
             this.sidebar.style.transform = '';
@@ -309,9 +318,10 @@ class MobileSidebarSwipe {
             this.pageWrapper.style.transform = '';
             this.pageWrapper.style.transition = '';
         }
+        // Navbar: only clear inline transform — CSS body.sidebar-open handles its position
         if (this.navbar) {
             this.navbar.style.transform = '';
-            this.navbar.style.transition = '';
+            // Do NOT clear transition here — let CSS transition rule take over
         }
         if (this.noticeBanner) {
             this.noticeBanner.style.transform = '';
@@ -324,16 +334,16 @@ class MobileSidebarSwipe {
     animateOpen() {
         if (this.sidebar) {
             setTimeout(() => {
-                const glowColor = this.hexToRgba(this.config.glowColor, this.config.maxGlowIntensity);
-                this.sidebar.style.borderRight = `2px solid ${glowColor}`;
-                this.sidebar.style.boxShadow = `0 0 25px ${glowColor}`;
+                // Subtle glass-edge divider — brand accent, low opacity, no harsh glow
+                this.sidebar.style.borderRight = '1px solid rgba(99, 102, 241, 0.25)';
+                this.sidebar.style.boxShadow = '4px 0 24px rgba(99, 102, 241, 0.12), 2px 0 8px rgba(0, 0, 0, 0.35)';
             }, 50);
         }
     }
 
     animateClose() {
         if (this.sidebar) {
-            this.sidebar.style.borderRight = '1px solid transparent';
+            this.sidebar.style.borderRight = '';
             this.sidebar.style.boxShadow = '';
         }
     }
@@ -357,7 +367,8 @@ class MobileSidebarSwipe {
         };
 
         resetTransform(this.pageWrapper);
-        resetTransform(this.navbar);
+        // Navbar excluded from resetTransform — CSS body.sidebar-open handles it
+        if (this.navbar) this.navbar.style.transform = '';
         resetTransform(this.noticeBanner);
 
         if (this.overlay) {
@@ -381,9 +392,9 @@ class MobileSidebarSwipe {
 
     hexToRgba(hex, alpha = 1) {
         hex = hex.replace('#', '');
-        const r = parseInt(hex.substring(0, 2), 16);
-        const g = parseInt(hex.substring(2, 4), 16);
-        const b = parseInt(hex.substring(4, 6), 16);
+        const r = Number.parseInt(hex.substring(0, 2), 16);
+        const g = Number.parseInt(hex.substring(2, 4), 16);
+        const b = Number.parseInt(hex.substring(4, 6), 16);
         return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 }
@@ -395,8 +406,8 @@ export function initSidebar() {
     console.log('✅ Sidebar module initialized');
 
     const sidebarSwipe = new MobileSidebarSwipe({
-        glowColor: '#0ea5e9',
-        maxGlowIntensity: 0.6,
+        glowColor: '#6366f1',   // Brand accent — indigo
+        maxGlowIntensity: 0.25, // Subtle — not harsh
         swipeThreshold: 30,
         velocityThreshold: 0.3
     });

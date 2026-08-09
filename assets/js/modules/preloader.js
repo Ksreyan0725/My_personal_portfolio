@@ -42,17 +42,21 @@
         }
 
         const percentageEl = preloader.querySelector('.loading-percentage');
+        const fillEl = preloader.querySelector('.loading-bar-fill');
         const resources = Array.from(document.querySelectorAll('link[rel="stylesheet"], script[src], img'));
         const totalResources = resources.length;
         let loadedCount = 0;
-        let targetProgress = 0;
+        let targetProgress = 30; // Start at 30% immediately so it never freezes at 0%
         let currentProgress = 0;
 
         const animInterval = setInterval(() => {
             if (currentProgress < targetProgress) {
-                currentProgress = Math.min(targetProgress, currentProgress + 25);
+                currentProgress = Math.min(targetProgress, currentProgress + 10);
                 if (percentageEl) {
                     percentageEl.textContent = `${currentProgress}%`;
+                }
+                if (fillEl) {
+                    fillEl.style.width = `${currentProgress}%`;
                 }
             }
             
@@ -74,12 +78,12 @@
                     }, 150);
                 }, 30);
             }
-        }, 12);
+        }, 16);
 
         function updateProgress() {
             loadedCount++;
-            targetProgress = totalResources > 0 ? Math.round((loadedCount / totalResources) * 100) : 100;
-            if (targetProgress > 100) targetProgress = 100;
+            const calculated = totalResources > 0 ? Math.round((loadedCount / totalResources) * 100) : 100;
+            targetProgress = Math.max(targetProgress, Math.min(100, calculated));
         }
 
         if (totalResources === 0) {
@@ -99,7 +103,7 @@
         }
 
         window.addEventListener('load', () => { targetProgress = 100; }, { once: true });
-        setTimeout(() => { targetProgress = 100; }, 150);
+        setTimeout(() => { targetProgress = 100; }, 200);
     }
 
     if (document.readyState === 'complete' || document.readyState === 'interactive') {

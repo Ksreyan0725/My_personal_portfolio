@@ -119,13 +119,13 @@ body.sidebar-open nav {
   transform: translate(calc(-50% + var(--sidebar-width, 280px)), 0);
 }
 
-/* Enhanced glassmorphism for light mode */
+/* Enhanced glassmorphism for light mode (balanced for readability) */
 [data-theme="light"] nav {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.75) 100%);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -1px 1px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.4);
 }
 
 nav.scrolled {
@@ -235,33 +235,6 @@ nav.scrolled {
   order: 2; /* after logo */
 }
 
-/* Desktop search goes to the right */
-.desktop-search {
-  display: flex; /* Always visible, JS controls icon-mode */
-  order: 3;
-  margin-left: auto; /* push to right */
-  flex-shrink: 1; /* allow shrinking when space is tight */
-  min-width: 40px; /* minimum width when in icon mode */
-  max-width: 280px; /* maximum width for search box */
-  align-items: center;
-  justify-content: flex-end; /* Ensure icon stays far right */
-  transition: all 0.3s ease;
-}
-
-/* When in icon mode, ensure icon is far right */
-.desktop-search.icon-mode {
-  max-width: 40px;
-  min-width: 40px;
-  flex-shrink: 0;
-}
-
-/* Theme toggle comes after search */
-.theme-toggle {
-  order: 4;
-  margin-left: 8px; /* small gap after search */
-  flex-shrink: 0;
-}
-
 .nav-links a {
   color: var(--text-primary);
   text-decoration: none;
@@ -310,10 +283,31 @@ nav.scrolled {
   box-shadow: 0 0 8px var(--accent-glow);
 }
 
-/* ==================== ALL OLD SCATTERED MEDIA QUERIES REMOVED - NOW CONSOLIDATED AT END OF FILE ==================== */
+/* Desktop search goes to the right */
+.desktop-search {
+  display: flex; /* Always visible, JS controls icon-mode */
+  order: 3;
+  margin-left: auto; /* push to right */
+  flex-shrink: 1; /* allow shrinking when space is tight */
+  min-width: 40px; /* minimum width when in icon mode */
+  max-width: 280px; /* maximum width for search box */
+  align-items: center;
+  justify-content: flex-end; /* Ensure icon stays far right */
+  transition: all 0.3s ease;
+}
+
+/* When in icon mode, ensure icon is far right */
+.desktop-search.icon-mode {
+  max-width: 40px;
+  min-width: 40px;
+  flex-shrink: 0;
+}
 
 /* Theme Toggle - Default (Mobile): Circular button */
 .theme-toggle {
+    order: 4;
+    margin-left: 8px; /* small gap after search */
+    flex-shrink: 0;
     background: var(--card-bg);
     color: var(--text-primary);
     border: 2px solid var(--border);
@@ -329,7 +323,6 @@ nav.scrolled {
     gap: 8px;
     font-weight: 600;
     user-select: none;
-    flex-shrink: 0;
     white-space: nowrap;
     overflow: visible;
     height: 40px;

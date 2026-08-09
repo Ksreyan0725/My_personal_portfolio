@@ -5,7 +5,7 @@
  */
 
 // Import utilities
-import { triggerVibration, showNotification } from './utils.js';
+import { showNotification } from './utils.js';
 
 // DOM Elements
 const settingsPanel = document.getElementById('settingsPanel');
@@ -28,7 +28,7 @@ let pushToggle = null;
  * Toggle settings panel
  */
 export function toggleSettings(e) {
-    if (settingsPanel && settingsPanel.classList.contains('active')) {
+    if (settingsPanel?.classList.contains('active')) {
         console.log('Closing settings...');
         closeSettings();
     } else {
@@ -54,7 +54,7 @@ export function openSettings(e) {
     // Close sidebar if open
     const sidebarMenu = document.getElementById('sidebarMenu');
     const sidebarOverlay = document.getElementById('sidebarOverlay');
-    const isSidebarOpen = sidebarMenu && sidebarMenu.classList.contains('active');
+    const isSidebarOpen = sidebarMenu?.classList.contains('active');
     const isMobile = window.innerWidth < 768;
 
     if (isSidebarOpen) {
@@ -161,94 +161,92 @@ export function toggleNightLight() {
 }
 
 /**
+ * Helper to restore saved night light state and overlay
+ */
+function restoreNightLightState() {
+    if (!nightLightToggle) return;
+    nightLightToggle.addEventListener('click', toggleNightLight);
+    const savedState = localStorage.getItem('nightLight');
+    if (savedState !== 'true') return;
+
+    nightLightToggle.classList.add('active');
+
+    // Re-create overlay if missing (fixes reload persistence)
+    let overlay = document.getElementById('night-light-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'night-light-overlay';
+        document.body.appendChild(overlay);
+    }
+    overlay.classList.add('active');
+
+    // Sync other UI elements
+    if (mobileNightLightBtn) {
+        mobileNightLightBtn.classList.add('active');
+    }
+    if (nightLightIntensityContainer) {
+        nightLightIntensityContainer.classList.add('active');
+    }
+
+    updateNightLightIntensity(Number.parseInt(localStorage.getItem('nightLightIntensity') || '50', 10));
+}
+
+/**
+ * Helper to setup night light intensity slider controls
+ */
+function setupNightLightSlider() {
+    if (!nightLightIntensitySlider) return;
+
+    const valuePercentSpan = document.getElementById('sliderValuePercent');
+    const sliderLeftIcon = document.getElementById('sliderLeftIcon');
+
+    // Function to update slider fill background (No-Thumb Progress Track)
+    const updateSliderVisuals = () => {
+        const min = nightLightIntensitySlider.min ? Number.parseInt(nightLightIntensitySlider.min, 10) : 0;
+        const max = nightLightIntensitySlider.max ? Number.parseInt(nightLightIntensitySlider.max, 10) : 100;
+        const val = nightLightIntensitySlider.value;
+        const percentage = ((val - min) / (max - min)) * 100;
+
+        // Update percentage text
+        if (valuePercentSpan) {
+            valuePercentSpan.textContent = `${val}%`;
+        }
+
+        // Samsung style background: dynamic orange fill (light to strong) on left, semi-transparent white on right
+        const activeColor = `hsl(35, ${70 + (percentage * 0.3)}%, ${85 - (percentage * 0.35)}%)`;
+        const trackColor = 'rgba(255, 255, 255, 0.08)';
+        nightLightIntensitySlider.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${percentage}%, ${trackColor} ${percentage}%, ${trackColor} 100%)`;
+
+        // Dynamic color inversion for maximum accessibility/contrast
+        if (sliderLeftIcon) {
+            sliderLeftIcon.style.color = percentage > 13 ? '#1a1a1e' : 'rgba(255, 255, 255, 0.6)';
+        }
+
+        if (valuePercentSpan) {
+            valuePercentSpan.style.color = percentage > 86 ? '#1a1a1e' : 'rgba(255, 255, 255, 0.8)';
+        }
+    };
+
+    nightLightIntensitySlider.addEventListener('input', function () {
+        const intensity = Number.parseInt(this.value, 10);
+        updateNightLightIntensity(intensity);
+        localStorage.setItem('nightLightIntensity', intensity.toString());
+        updateSliderVisuals();
+    });
+
+    const savedIntensity = localStorage.getItem('nightLightIntensity');
+    nightLightIntensitySlider.value = savedIntensity || 50;
+
+    // Initialize visuals
+    updateSliderVisuals();
+}
+
+/**
  * Initialize night light feature
  */
 function initNightLight() {
-    if (nightLightToggle) {
-        nightLightToggle.addEventListener('click', toggleNightLight);
-        const savedState = localStorage.getItem('nightLight');
-        if (savedState === 'true') {
-            nightLightToggle.classList.add('active');
-
-            // Re-create overlay if missing (fixes reload persistence)
-            let overlay = document.getElementById('night-light-overlay');
-            if (!overlay) {
-                overlay = document.createElement('div');
-                overlay.id = 'night-light-overlay';
-                document.body.appendChild(overlay);
-            }
-            overlay.classList.add('active');
-
-            // Sync other UI elements
-            if (typeof mobileNightLightBtn !== 'undefined' && mobileNightLightBtn) {
-                mobileNightLightBtn.classList.add('active');
-            }
-            if (typeof nightLightIntensityContainer !== 'undefined' && nightLightIntensityContainer) {
-                nightLightIntensityContainer.classList.add('active');
-            }
-
-            updateNightLightIntensity(parseInt(localStorage.getItem('nightLightIntensity') || '50'));
-        }
-    }
-
-    if (nightLightIntensitySlider) {
-        const valuePercentSpan = document.getElementById('sliderValuePercent');
-        const sliderLeftIcon = document.getElementById('sliderLeftIcon');
-
-        // Function to update slider fill background (No-Thumb Progress Track)
-        const updateSliderVisuals = () => {
-            const min = nightLightIntensitySlider.min ? parseInt(nightLightIntensitySlider.min) : 0;
-            const max = nightLightIntensitySlider.max ? parseInt(nightLightIntensitySlider.max) : 100;
-            const val = nightLightIntensitySlider.value;
-            const percentage = ((val - min) / (max - min)) * 100;
-
-            // Update percentage text
-            if (valuePercentSpan) {
-                valuePercentSpan.textContent = `${val}%`;
-            }
-
-            // Samsung style background: dynamic orange fill (light to strong) on left, semi-transparent white on right
-            const activeColor = `hsl(35, ${70 + (percentage * 0.3)}%, ${85 - (percentage * 0.35)}%)`;
-            const trackColor = 'rgba(255, 255, 255, 0.08)';
-            nightLightIntensitySlider.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${percentage}%, ${trackColor} ${percentage}%, ${trackColor} 100%)`;
-
-            // Dynamic color inversion for maximum accessibility/contrast
-            if (sliderLeftIcon) {
-                // If fill overlaps the sun icon, change to dark color, else keep light/gray
-                if (percentage > 13) {
-                    sliderLeftIcon.style.color = '#1a1a1e';
-                } else {
-                    sliderLeftIcon.style.color = 'rgba(255, 255, 255, 0.6)';
-                }
-            }
-
-            if (valuePercentSpan) {
-                // If fill overlaps the percentage text, change to dark color, else keep light/gray
-                if (percentage > 86) {
-                    valuePercentSpan.style.color = '#1a1a1e';
-                } else {
-                    valuePercentSpan.style.color = 'rgba(255, 255, 255, 0.8)';
-                }
-            }
-        };
-
-        nightLightIntensitySlider.addEventListener('input', function () {
-            const intensity = parseInt(this.value);
-            updateNightLightIntensity(intensity);
-            localStorage.setItem('nightLightIntensity', intensity.toString());
-            updateSliderVisuals();
-        });
-
-        const savedIntensity = localStorage.getItem('nightLightIntensity');
-        if (savedIntensity) {
-            nightLightIntensitySlider.value = savedIntensity;
-        } else {
-            nightLightIntensitySlider.value = 50;
-        }
-
-        // Initialize visuals
-        updateSliderVisuals();
-    }
+    restoreNightLightState();
+    setupNightLightSlider();
 
     if (mobileNightLightBtn) {
         mobileNightLightBtn.addEventListener('click', toggleNightLight);
@@ -346,10 +344,17 @@ function initSwipeToClose() {
             return;
         }
 
-        // If swiping DOWN, hijack the event
+        // If swiping DOWN, apply smooth 1:1 transform + fade overlay
         if (deltaY > 0) {
             if (e.cancelable) e.preventDefault();
             setTranslateY(deltaY);
+
+            // Sync overlay opacity smoothly with swipe down
+            const settingsOverlay = document.getElementById('settingsOverlay');
+            if (settingsOverlay) {
+                const opacityProgress = Math.max(0, 1 - (deltaY / (settingsPanel.offsetHeight || 400)));
+                settingsOverlay.style.opacity = opacityProgress.toFixed(2);
+            }
         }
     };
 
@@ -365,38 +370,51 @@ function initSwipeToClose() {
 
         const deltaY = currentY - startY;
         const deltaTime = Date.now() - startTime;
-        const velocity = Math.abs(deltaY / deltaTime);
+        const velocity = Math.abs(deltaY / (deltaTime || 1));
+        const settingsOverlay = document.getElementById('settingsOverlay');
 
-        // Restore transition for smooth close/bounce
-        settingsPanel.style.transition = 'transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        // Smooth physics-based spring curve for close / bounce-back
+        settingsPanel.style.transition = 'transform 0.28s cubic-bezier(0.32, 0.72, 0, 1)';
+        if (settingsOverlay) {
+            settingsOverlay.style.transition = 'opacity 0.28s ease';
+        }
 
-        // Close thresholds: 
-        // 1. Dragged more than 100px
-        // 2. Fast flick (>0.5 px/ms)
-        if (deltaY > 100 || (deltaY > 50 && velocity > 0.5)) {
-            // Set closing flag to prevent double close cycle
+        // Smoother close thresholds: 60px distance OR fast downward flick (>0.3 px/ms)
+        if (deltaY > 60 || (deltaY > 30 && velocity > 0.3)) {
             isClosing = true;
 
-            // Animate fully down
-            setTranslateY(settingsPanel.offsetHeight);
+            // Animate fully down offscreen
+            setTranslateY(settingsPanel.offsetHeight || 500);
+            if (settingsOverlay) {
+                settingsOverlay.style.opacity = '0';
+            }
 
-            // Wait for animation to finish, then actually close
             setTimeout(() => {
                 closeSettings();
                 settingsPanel.style.transform = '';
                 settingsPanel.style.transition = '';
-                // Reset closing flag after close is complete
+                if (settingsOverlay) {
+                    settingsOverlay.style.opacity = '';
+                    settingsOverlay.style.transition = '';
+                }
                 setTimeout(() => {
                     isClosing = false;
-                }, 100);
-            }, 300);
+                }, 50);
+            }, 280);
         } else {
-            // Revert (bounce back up)
+            // Revert (smooth spring bounce back up)
             setTranslateY(0);
+            if (settingsOverlay) {
+                settingsOverlay.style.opacity = '1';
+            }
             setTimeout(() => {
                 settingsPanel.style.transform = '';
                 settingsPanel.style.transition = '';
-            }, 300);
+                if (settingsOverlay) {
+                    settingsOverlay.style.opacity = '';
+                    settingsOverlay.style.transition = '';
+                }
+            }, 280);
         }
     };
 
@@ -461,7 +479,7 @@ export function initSettings() {
     // Close settings panel on Escape key press
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.key === 'Esc') {
-            if (settingsPanel && settingsPanel.classList.contains('active')) {
+            if (settingsPanel?.classList.contains('active')) {
                 closeSettings();
             }
         }
@@ -473,11 +491,11 @@ export function initSettings() {
         if (window.innerWidth < 900) return;
 
         // Check if settings panel is open
-        if (!settingsPanel || !settingsPanel.classList.contains('active')) return;
+        if (!settingsPanel?.classList.contains('active')) return;
 
         // Check if click is outside the settings panel and not on the settings button
         const isClickInsidePanel = settingsPanel.contains(e.target);
-        const isClickOnButton = desktopSettingsBtn && desktopSettingsBtn.contains(e.target);
+        const isClickOnButton = desktopSettingsBtn?.contains(e.target);
 
         if (!isClickInsidePanel && !isClickOnButton) {
             closeSettings();
@@ -524,7 +542,7 @@ function performUpdateCheck() {
 
         // Listen for response
         navigator.serviceWorker.addEventListener('message', function handleUpdateMessage(event) {
-            if (event.data && event.data.type === 'UPDATE_AVAILABLE') {
+            if (event.data?.type === 'UPDATE_AVAILABLE') {
                 showNotification('Update found! Applying...');
 
                 // Wait a moment then reload to apply update
@@ -534,7 +552,7 @@ function performUpdateCheck() {
 
                 // Remove listener after handling
                 navigator.serviceWorker.removeEventListener('message', handleUpdateMessage);
-            } else if (event.data && event.data.type === 'NO_UPDATE') {
+            } else if (event.data?.type === 'NO_UPDATE') {
                 showNotification('You are on the latest version!');
                 navigator.serviceWorker.removeEventListener('message', handleUpdateMessage);
             }

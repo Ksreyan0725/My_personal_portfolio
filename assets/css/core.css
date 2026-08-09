@@ -1478,23 +1478,32 @@ main > .section::after {
 .progress-bar {
   width: 100%;
   height: 28px;
-  background-color: var(--bg-secondary);
-  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
   overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
   position: relative;
+  /* Recessed 3D Half-Pipe Channel Depth (Figma frosted glass formula) */
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .progress-bar {
+  background: rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .progress {
   height: 100%;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   transition: width 1.5s ease-out;
   position: relative;
   width: 0;
   overflow: visible;
   min-width: 44px;
   background: linear-gradient(90deg, #6366f1, #8b5cf6);
-  box-shadow: 0 0 15px var(--accent-glow);
+  /* 3D Convex Fill Volume Rim Highlights & Shadows */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.6), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* Place score inside bar at the end (right side) of the fill */
@@ -1754,21 +1763,29 @@ footer {
 
 .skill-bar-container {
   width: 100%;
-  height: 12px;
-  background: var(--border);
-  border-radius: 50px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
   overflow: hidden;
   position: relative;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="light"] .skill-bar-container {
+  background: rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .skill-bar {
   height: 100%;
   background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa);
-  border-radius: 50px;
+  border-radius: 9999px;
   position: relative;
   width: 0%;
   transition: width 1.5s ease-out;
-  box-shadow: 0 0 15px var(--accent-glow);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .skill-bar::after {
