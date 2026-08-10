@@ -546,7 +546,7 @@ Last Updated: December 18, 2025
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="contact">Contact</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
 
             <!-- Search Bar - Desktop -->
@@ -635,7 +635,7 @@ Last Updated: December 18, 2025
             <li><a href="#projects"><img src="assets/icons/project.webp" alt="Projects" class="sidebar-icon"> Projects</a></li>
             <li><a href="#certifications"><img src="assets/icons/certification.webp" alt="Certifications" class="sidebar-icon"> Certifications</a></li>
             <li><a href="#skills"><img src="assets/icons/skills.webp" alt="Skills" class="sidebar-icon"> Skills</a></li>
-            <li><a href="contact"><img src="assets/icons/contact.webp" alt="Contact" class="sidebar-icon"> Contact</a></li>
+            <li><a href="contact.html"><img src="assets/icons/contact.webp" alt="Contact" class="sidebar-icon"> Contact</a></li>
         </ul>
 
         <!-- Settings Button (Mobile Only) -->
@@ -859,7 +859,7 @@ Last Updated: December 18, 2025
                             for CAT 2026 to pursue an MBA in Business Analytics/Finance, and later plan to qualify for the IES,
                             blending technology, law, and economics to deliver impactful policy solutions.
                         </p>
-                        <a href="contact" class="cta-button">Get In Touch</a>
+                        <a href="contact.html" class="cta-button">Get In Touch</a>
                     </div>
                 </div>
             </div>
@@ -907,32 +907,71 @@ Last Updated: December 18, 2025
             <!-- Project Filters -->
             <div class="project-filters">
                 <button class="filter-btn active ripple-effect" data-filter="all">All</button>
-                <button class="filter-btn ripple-effect" data-filter="web">Web Dev</button>
+                <button class="filter-btn ripple-effect" data-filter="web">Web & Systems</button>
                 <button class="filter-btn ripple-effect" data-filter="research">Research</button>
             </div>
 
-            <!-- CodePilot AI IDE -->
-            <article class="card project-card" data-category="web">
-                <h3>CodePilot AI IDE - Interface Concept</h3>
-                <p class="date">Oct 2024 - Present</p>
-                <p>
-                     A modern interface concept showcasing a polished, responsive Login and Signup flow. Featuring smooth form animations, password-strength validation, and a sleek dark theme optimized for all devices. Serves as an early prototype for a future AI-powered development platform.
-                 </p>
-                <a href="https://ksreyan0725.github.io/CodePilot_AI-IDE/" class="course-button ripple-effect" aria-label="View CodePilot AI IDE concept">
-                    <span>View Concept</span>
-                </a>
-            </article>
+            <!-- Projects Grid Container -->
+            <div class="projects-container">
+                <!-- BhasaGrid Application Project -->
+                <article class="card project-card" data-category="web">
+                    <h3 class="project-title">BhasaGrid Application</h3>
+                    <p class="date">Nov 2024 - Present</p>
+                    <p class="project-description">
+                        A robust Python-based desktop application suite designed for workflow automation and environment management. Features automated multi-browser controls, incognito options, live server proxying, AI-assisted Git operations, and system state management.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Application</span>
+                        <span class="tag">Workflow Automation</span>
+                        <span class="tag">Git & Utilities</span>
+                    </div>
+                    <div class="project-footer">
+                        <a href="https://github.com/Ksreyan0725/My_personal_portfolio" target="_blank" rel="noopener noreferrer" class="course-button ripple-effect" aria-label="View BhasaGrid Application details">
+                            <span>View Details</span>
+                        </a>
+                    </div>
+                </article>
 
-            <!-- Systemic Failures Research -->
-            <article class="card project-card" data-category="research">
-                <h3>Systemic Failures in India: A Research-Based Report</h3>
-                <p class="date">Jun 2023 - Present</p>
-                <p>
-                    Authored a comprehensive research paper analyzing corruption, weak education, and judicial
-                    inefficiency in India using AI tools, government data, and reports. The research examines
-                    systemic challenges and proposes data-driven policy solutions.
-                </p>
-            </article>
+                <!-- CodePilot AI IDE -->
+                <article class="card project-card" data-category="web">
+                    <h3 class="project-title">CodePilot AI IDE - Interface Concept</h3>
+                    <p class="date">Oct 2024 - Present</p>
+                    <p class="project-description">
+                        A modern interface concept showcasing a polished, responsive Login and Signup flow. Featuring smooth form animations, password-strength validation, and a sleek dark theme optimized for all devices. Serves as an early prototype for a future AI-powered development platform.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">HTML5/CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">UI/UX Prototype</span>
+                    </div>
+                    <div class="project-footer">
+                        <a href="https://ksreyan0725.github.io/CodePilot_AI-IDE/" target="_blank" rel="noopener noreferrer" class="course-button ripple-effect" aria-label="View CodePilot AI IDE concept">
+                            <span>View Concept</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Systemic Failures Research -->
+                <article class="card project-card" data-category="research">
+                    <h3 class="project-title">Systemic Failures in India: A Research-Based Report</h3>
+                    <p class="date">Jun 2023 - Present</p>
+                    <p class="project-description">
+                        Authored a comprehensive research paper analyzing corruption, weak education, and judicial inefficiency in India using AI tools, government data, and reports. The research examines systemic challenges and proposes data-driven policy solutions.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Public Policy</span>
+                        <span class="tag">Data Analysis</span>
+                        <span class="tag">Economics & Law</span>
+                    </div>
+                    <div class="project-footer">
+                        <a href="pages/pdf-viewer.html?file=../assets/docs/systemic-failures-in-india-copy.pdf" class="course-button ripple-effect" aria-label="View research paper PDF">
+                            <span>View Research</span>
+                            <img src="assets/icons/pdf.webp" alt="PDF" style="width: 16px; height: 16px; margin-left: 8px; vertical-align: middle; display: inline-block;">
+                        </a>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- ==================== Certifications Section ==================== -->
@@ -1016,38 +1055,6 @@ Last Updated: December 18, 2025
                                class="course-button ripple-effect"
                                aria-label="Visit Data Science course on CodeWithHarry">
                                 <span>Visit Course</span>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Research Work -->
-                <article class="card cert-card">
-                    <div class="cert-preview">
-                        <div class="pdf-fallback-icon">
-                            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10 9 9 9 8 9"></polyline>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Research & Analysis</h3>
-                        <h4>SYSTEMIC FAILURES IN INDIA</h4>
-                        <p class="date">Ongoing</p>
-                        <p>
-                            Authored comprehensive research paper analyzing corruption, education, and judicial inefficiency
-                            in India using AI tools and government data (June 2023 - Present).
-                        </p>
-                        <div class="cert-buttons">
-                            <a href="pages/pdf-viewer.html?file=../assets/docs/systemic-failures-in-india-copy.pdf"
-                               class="course-button ripple-effect"
-                               aria-label="View research details">
-                                <span>View Research</span>
-                                <img src="assets/icons/pdf.webp" alt="PDF" style="width: 16px; height: 16px; margin-left: 8px; vertical-align: middle; display: inline-block; flex-shrink: 0;">
                             </a>
                         </div>
                     </div>

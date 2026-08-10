@@ -3,8 +3,10 @@
 #pageWrapper {
   position: relative;
   width: 100%;
-  min-height: 100vh; /* Ensure it's at least viewport height */
-  display: block; /* Changed from flex to block for normal document flow */
+  min-height: 100vh;
+  /* Ensure it's at least viewport height */
+  display: block;
+  /* Changed from flex to block for normal document flow */
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
   transform: translateX(0);
@@ -13,7 +15,8 @@
   box-sizing: border-box;
   overflow-x: hidden;
   /* Removed overflow-y: auto - let body handle scrolling */
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+  /* Smooth scrolling on iOS */
 }
 
 /* Copilot-style page slide effect - when sidebar is open, shift entire page right */
@@ -24,50 +27,55 @@ body.sidebar-open #pageWrapper {
 /* Spacer removed */
 
 /* ==================== Notification Banner (Fixed Position) ==================== */
-/* Android-style notification at top center */
+/* Floating dynamic notification toast at top center */
 .notification-banner {
   position: fixed !important;
   top: -100px !important;
   bottom: auto !important;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10000;
+  z-index: 10005;
   pointer-events: none;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: fit-content;
-  max-width: 90vw;
+  width: auto;
+  max-width: min(92vw, 480px);
+  box-sizing: border-box;
   transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .notification-banner.active {
-  top: 20px !important;
+  top: clamp(14px, 3vh, 28px) !important;
   pointer-events: auto;
 }
 
 .notification-content {
-  background: rgba(0, 0, 0, 0.9); /* Increased opacity from 0.75 to 0.9 */
-  color: #fff;
-  padding: 14px 28px;
-  border-radius: 50px;
+  background: rgba(18, 18, 24, 0.88);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 2px solid #073165;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  gap: 10px;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 15px rgba(99, 102, 241, 0.2);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
   letter-spacing: 0.3px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 [data-theme="light"] .notification-content {
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 15px rgba(79, 70, 229, 0.15);
 }
 
 .notification-icon {
@@ -137,12 +145,16 @@ nav.scrolled {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  justify-content: flex-start; /* left pack logo + links */
-  align-items: center; /* vertically center all items */
+  justify-content: flex-start;
+  /* left pack logo + links */
+  align-items: center;
+  /* vertically center all items */
   padding: 0 20px;
   gap: 10px;
-  flex-wrap: nowrap; /* prevent wrapping that causes upward movement */
-  height: 100%; /* Take full header height! */
+  flex-wrap: nowrap;
+  /* prevent wrapping that causes upward movement */
+  height: 100%;
+  /* Take full header height! */
   /* overflow: hidden; REMOVED to allow search dropdown to show */
 }
 
@@ -150,37 +162,39 @@ nav.scrolled {
   font-size: 1.3rem;
   font-weight: 700;
   /* Rainbow Gradient matching preloader and sidebar */
-  background: linear-gradient(
-    135deg,
-    #6366f1,
-    #3b82f6,
-    #06b6d4,
-    #10b981,
-    #f59e0b,
-    #ec4899,
-    #8b5cf6
-  );
+  background: linear-gradient(135deg,
+      #6366f1,
+      #3b82f6,
+      #06b6d4,
+      #10b981,
+      #f59e0b,
+      #ec4899,
+      #8b5cf6);
   background-size: 200% 200%;
-  animation: goldShine 3s ease-in-out infinite; /* Flowing shine effect */
+  animation: goldShine 3s ease-in-out infinite;
+  /* Flowing shine effect */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   cursor: pointer;
   flex-shrink: 0;
-  order: 1; /* leftmost */
+  order: 1;
+  /* leftmost */
   transition: filter 0.3s ease;
   /* Rainbow glow shadow matching the color scheme */
-  filter: drop-shadow(0 0 3px rgba(99, 102, 241, 0.4))
-          drop-shadow(0 0 8px rgba(131, 56, 236, 0.3))
-          drop-shadow(0 0 12px rgba(59, 130, 246, 0.2));
-  padding-right: 8px; /* Prevent clipping of 'P' */
+  filter: drop-shadow(0 0 3px rgba(99, 102, 241, 0.4)) drop-shadow(0 0 8px rgba(131, 56, 236, 0.3)) drop-shadow(0 0 12px rgba(59, 130, 246, 0.2));
+  padding-right: 8px;
+  /* Prevent clipping of 'P' */
 }
 
 /* Gold shimmer animation */
 @keyframes goldShine {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -188,9 +202,7 @@ nav.scrolled {
 
 /* Hover effect - glow only */
 .nav-logo:hover {
-  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.8)) 
-          drop-shadow(0 0 20px rgba(147, 51, 234, 0.6))
-          drop-shadow(0 0 30px rgba(59, 130, 246, 0.4));
+  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.8)) drop-shadow(0 0 20px rgba(147, 51, 234, 0.6)) drop-shadow(0 0 30px rgba(59, 130, 246, 0.4));
 }
 
 /* Active/Click effect - reload animation */
@@ -205,10 +217,12 @@ nav.scrolled {
   0% {
     transform: scale(1) translateZ(0) rotateY(0deg);
   }
+
   50% {
     transform: scale(0.6) translateZ(-100px) rotateY(180deg);
     filter: brightness(1.5) blur(1px);
   }
+
   100% {
     transform: scale(1) translateZ(0) rotateY(360deg);
   }
@@ -227,12 +241,15 @@ nav.scrolled {
 
 .nav-links {
   display: flex;
-  gap: 15px; /* Reduced from 20px for tighter spacing */
+  gap: 15px;
+  /* Reduced from 20px for tighter spacing */
   align-items: center;
   list-style: none;
-  flex: 0 0 auto; /* don't stretch, keep left-aligned */
+  flex: 0 0 auto;
+  /* don't stretch, keep left-aligned */
   justify-content: flex-start;
-  order: 2; /* after logo */
+  order: 2;
+  /* after logo */
 }
 
 .nav-links a {
@@ -251,14 +268,14 @@ nav.scrolled {
 .nav-links a::after {
   content: "";
   position: absolute;
-  bottom: -2px; /* Positioned safely inside the floating nav capsule */
-  left: 12px;
-  right: 12px;
-  height: 2.5px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
   background: var(--accent);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform: scaleX(0);
-  transform-origin: center;
+  transform-origin: left;
 }
 
 .nav-links a:hover::after {
@@ -273,26 +290,28 @@ nav.scrolled {
 .nav-links a.active {
   color: var(--accent);
   font-weight: 600;
-  text-shadow: 0 0 8px var(--accent-glow);
 }
 
 .nav-links a.active::after {
   transform: scaleX(1);
-  height: 2.5px;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 /* Desktop search goes to the right */
 .desktop-search {
-  display: flex; /* Always visible, JS controls icon-mode */
+  display: flex;
+  /* Always visible, JS controls icon-mode */
   order: 3;
-  margin-left: auto; /* push to right */
-  flex-shrink: 1; /* allow shrinking when space is tight */
-  min-width: 40px; /* minimum width when in icon mode */
-  max-width: 280px; /* maximum width for search box */
+  margin-left: auto;
+  /* push to right */
+  flex-shrink: 1;
+  /* allow shrinking when space is tight */
+  min-width: 40px;
+  /* minimum width when in icon mode */
+  max-width: 280px;
+  /* maximum width for search box */
   align-items: center;
-  justify-content: flex-end; /* Ensure icon stays far right */
+  justify-content: flex-end;
+  /* Ensure icon stays far right */
   transition: all 0.3s ease;
 }
 
@@ -305,29 +324,33 @@ nav.scrolled {
 
 /* Theme Toggle - Default (Mobile): Circular button */
 .theme-toggle {
-    order: 4;
-    margin-left: 8px; /* small gap after search */
-    flex-shrink: 0;
-    background: var(--card-bg);
-    color: var(--text-primary);
-    border: 2px solid var(--border);
-    box-sizing: border-box;
-    padding: 2px; /* Symmetric padding for perfect centering */
-    border-radius: 50px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center; /* Center icon horizontally */
-    gap: 8px;
-    font-weight: 600;
-    user-select: none;
-    white-space: nowrap;
-    overflow: visible;
-    height: 40px;
-    min-height: 40px;
-    line-height: normal; /* Prevent text from affecting vertical position */
+  order: 4;
+  margin-left: 8px;
+  /* small gap after search */
+  flex-shrink: 0;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  box-sizing: border-box;
+  padding: 2px;
+  /* Symmetric padding for perfect centering */
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center icon horizontally */
+  gap: 8px;
+  font-weight: 600;
+  user-select: none;
+  white-space: nowrap;
+  overflow: visible;
+  height: 40px;
+  min-height: 40px;
+  line-height: normal;
+  /* Prevent text from affecting vertical position */
 }
 
 .theme-toggle:hover {
@@ -347,81 +370,95 @@ nav.scrolled {
 }
 
 .theme-icon {
-  width: 36px; /* Maximized icon size */
-  height: 36px; /* Maximized icon size */
-  object-fit: cover; /* Changed from contain to eliminate transparent padding */
-  object-position: center; /* Ensure icon is centered */
+  width: 36px;
+  /* Maximized icon size */
+  height: 36px;
+  /* Maximized icon size */
+  object-fit: cover;
+  /* Changed from contain to eliminate transparent padding */
+  object-position: center;
+  /* Ensure icon is centered */
   transition: transform 0.3s ease;
   display: block;
   flex-shrink: 0;
-  margin: 0 auto; /* Center horizontally within flex container */
-  transform: translateX(3px); /* Increased to 3px for better centering */
+  margin: 0 auto;
+  /* Center horizontally within flex container */
+  transform: translateX(3px);
+  /* Increased to 3px for better centering */
 }
 
 .theme-toggle:hover .theme-icon {
-  transform: translateX(3px) rotate(20deg); /* Maintain centering while rotating */
+  transform: translateX(3px) rotate(20deg);
+  /* Maintain centering while rotating */
 }
 
 .theme-text {
-  display: none; /* Hidden on mobile by default */
+  display: none;
+  /* Hidden on mobile by default */
 }
 
 /* Settings Toggle Button - Matches Theme Toggle */
 .settings-toggle {
-    background: var(--card-bg);
-    color: var(--text-primary);
-    border: 2px solid var(--border);
-    box-sizing: border-box;
-    padding: 2px;
-    border-radius: 50px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: none; /* Hidden by default, shown on desktop via responsive.css */
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-weight: 600;
-    user-select: none;
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: visible;
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-    line-height: normal;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: 50px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: none;
+  /* Hidden by default, shown on desktop via responsive.css */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  user-select: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: visible;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  line-height: normal;
 }
 
 .settings-toggle:hover {
-    border-color: var(--accent);
-    background: var(--accent-glow);
-    box-shadow: 0 0 20px var(--accent-glow);
-    transform: scale(1.05);
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: scale(1.05);
 }
 
 .settings-toggle:active,
 .settings-toggle:focus-visible {
-    border-color: var(--accent);
-    background: var(--accent-glow);
-    box-shadow: 0 0 20px var(--accent-glow);
-    transform: scale(0.95);
-    outline: none;
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: scale(0.95);
+  outline: none;
 }
 
 .settings-icon {
-    width: 32px; /* Maximized icon size */
-    height: 32px; /* Maximized icon size */
-    object-fit: contain;
-    transition: transform 0.3s ease;
-    display: block; /* Prevent inline spacing issues */
+  width: 32px;
+  /* Maximized icon size */
+  height: 32px;
+  /* Maximized icon size */
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  display: block;
+  /* Prevent inline spacing issues */
 }
 
 .settings-toggle:hover .settings-icon {
-    transform: rotate(90deg); /* Gear rotation on hover */
+  transform: rotate(90deg);
+  /* Gear rotation on hover */
 }
 
 .settings-text {
-    display: none; /* Hidden on mobile by default */
+  display: none;
+  /* Hidden on mobile by default */
 }
 
 /* Responsive dynamic island capsule for mobile */
@@ -430,13 +467,15 @@ nav.scrolled {
     width: 92%;
     height: 48px;
     border-radius: 24px;
-    top: 36px; /* Positioned safely below top disclaimer banner */
+    top: 36px;
+    /* Positioned safely below top disclaimer banner */
   }
 }
 
 /* Smart scroll-hide animation rule */
 nav.nav-hidden {
-  transform: translate(-50%, -120px) !important; /* Slide upward off-screen */
+  transform: translate(-50%, -120px) !important;
+  /* Slide upward off-screen */
   opacity: 0 !important;
   pointer-events: none !important;
 }

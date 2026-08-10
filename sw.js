@@ -131,46 +131,60 @@ self.addEventListener('fetch', (event) => {
     // Skip chrome-extension and other non-http(s) requests
     if (!event.request.url.startsWith('http')) return;
 
+    const url = new URL(event.request.url);
+    const path = url.pathname;
+
     event.respondWith(
         caches.match(event.request, { ignoreSearch: true })
             .then((cachedResponse) => {
                 if (cachedResponse) {
-                    // Return cached response immediately
-                    // Update cache in background for next time
                     updateCacheInBackground(event.request);
                     return cachedResponse;
                 }
 
-                // Not in cache, fetch from network
-                return fetch(event.request)
-                    .then((response) => {
-                        // Check if valid response
-                        if (response?.status !== 200 || response?.type === 'error') {
-                            return response;
-                        }
+                // If requesting extensionless path like '/contact', try matching 'contact.html' in cache
+                if (!path.includes('.') && path !== '/' && !path.endsWith('/')) {
+                    const htmlFallbackPath = `${path}.html`;
+                    return caches.match(htmlFallbackPath, { ignoreSearch: true })
+                        .then((fallbackResponse) => {
+                            if (fallbackResponse) {
+                                return fallbackResponse;
+                            }
+                            return fetchNetworkWithCache(event.request);
+                        });
+                }
 
-                        // Cache same-origin requests and specific external resources
-                        if (event.request.url.startsWith(self.location.origin) ||
-                            event.request.url.startsWith('https://fonts.googleapis.com') ||
-                            event.request.url.startsWith('https://fonts.gstatic.com') ||
-                            event.request.url.startsWith('https://unpkg.com')) {
-                            const responseToCache = response.clone();
-                            caches.open(RUNTIME_CACHE)
-                                .then((cache) => {
-                                    cache.put(event.request, responseToCache);
-                                });
-                        }
-
-                        return response;
-                    })
-                    .catch((error) => {
-                        console.error('Fetch failed:', error);
-                        // Return offline page if available
-                        return caches.match('./index.html');
-                    });
+                return fetchNetworkWithCache(event.request);
             })
     );
 });
+
+function fetchNetworkWithCache(request) {
+    return fetch(request)
+        .then((response) => {
+            if (response?.status !== 200 || response?.type === 'error') {
+                return response;
+            }
+
+            if (request.url.startsWith(self.location.origin) ||
+                request.url.startsWith('https://fonts.googleapis.com') ||
+                request.url.startsWith('https://fonts.gstatic.com') ||
+                request.url.startsWith('https://unpkg.com')) {
+                const responseToCache = response.clone();
+                caches.open(RUNTIME_CACHE)
+                    .then((cache) => {
+                        cache.put(request, responseToCache);
+                    });
+            }
+
+            return response;
+        })
+        .catch((error) => {
+            console.error('Fetch failed:', error);
+            // If fetching extensionless path failed, attempt to load .html file or index fallback
+            return fetch(request.url + '.html').catch(() => caches.match('./index.html'));
+        });
+}
 
 // Background cache update (stale-while-revalidate pattern)
 function updateCacheInBackground(request) {

@@ -192,17 +192,17 @@ export function initNavigation() {
     // Initial highlight
     highlightActiveNav();
 
-    // Scroll event listener (throttled)
-    let scrollTimeout;
+    let isScrolling = false;
     window.addEventListener('scroll', () => {
         handleNavbarScroll();
 
-        if (scrollTimeout) {
-            window.cancelAnimationFrame(scrollTimeout);
+        if (!isScrolling) {
+            window.requestAnimationFrame(() => {
+                highlightActiveNav();
+                isScrolling = false;
+            });
+            isScrolling = true;
         }
-        scrollTimeout = window.requestAnimationFrame(() => {
-            highlightActiveNav();
-        });
     }, { passive: true });
 
     // Smooth scroll for nav links

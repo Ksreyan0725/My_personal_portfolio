@@ -308,6 +308,10 @@ function initSwipeToClose() {
         // Prevent new swipe if already closing
         if (isClosing) return;
 
+        // Ignore drag gestures starting on interactive UI controls (buttons, inputs, switches, labels)
+        const isInteractive = e.target.closest('button, input, select, label, .theme-toggle, .toggle-switch, .slider-thumb');
+        if (isInteractive) return;
+
         const isHeader = e.target.closest('.settings-header');
 
         // If touching content, only allow drag start if we are at the top

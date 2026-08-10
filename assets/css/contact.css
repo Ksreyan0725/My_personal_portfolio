@@ -21,46 +21,46 @@ body::-webkit-scrollbar,
 }
 
 :root {
-  /* Dark theme (default) - High Contrast Obsidian Glass */
-  --bg-primary: #090a0f;
-  --bg-secondary: #12131c;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  /* Dark theme (default) - Matched to core.css */
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
   --accent: #6366f1;
   --accent-hover: #4f46e5;
   --accent-glow: rgba(99, 102, 241, 0.35);
   --border: rgba(255, 255, 255, 0.12);
   --shadow: rgba(0, 0, 0, 0.4);
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --input-bg: rgba(18, 19, 28, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(26, 26, 26, 0.7);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #090a0f;
-  --bg-secondary: #12131c;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
   --accent: #6366f1;
   --accent-hover: #4f46e5;
   --accent-glow: rgba(99, 102, 241, 0.35);
   --border: rgba(255, 255, 255, 0.12);
   --shadow: rgba(0, 0, 0, 0.4);
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --input-bg: rgba(18, 19, 28, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(26, 26, 26, 0.7);
 }
 
 [data-theme="light"] {
-  --bg-primary: #f1f5f9;
-  --bg-secondary: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --bg-primary: #e8e8e8;
+  --bg-secondary: #d5d5d5;
+  --text-primary: #2a2a2a;
+  --text-secondary: #5a5a5a;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
   --accent-glow: rgba(79, 70, 229, 0.25);
-  --border: rgba(15, 23, 42, 0.12);
-  --shadow: rgba(15, 23, 42, 0.08);
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --input-bg: rgba(248, 250, 252, 0.9);
+  --border: rgba(0, 0, 0, 0.15);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --input-bg: rgba(255, 255, 255, 0.9);
 }
 
 body {
@@ -294,7 +294,8 @@ h1 {
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
-  word-break: break-word;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .contact-link:hover {
@@ -422,7 +423,7 @@ h1 {
   margin-top: 8px;
   border: none;
   border-radius: 11px;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #3b82f6 100%);
+  background: #1e1b4b;
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
@@ -434,6 +435,11 @@ h1 {
   gap: 8px;
   box-shadow: 0 8px 22px var(--accent-glow);
   transition: all 0.2s ease;
+}
+
+[data-theme="light"] .submit-button {
+  background: #312e81;
+  color: #ffffff;
 }
 
 .submit-button:hover {
@@ -467,7 +473,7 @@ h1 {
   transform: translate(-50%, -50%) scale(0.6);
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: #064e3b;
   border-radius: 50%;
   color: #ffffff;
   font-size: 2.2rem;

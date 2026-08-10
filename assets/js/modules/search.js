@@ -287,20 +287,22 @@ function showSearchNotification(inputElement, message) {
     notification.textContent = message;
     notification.style.cssText = `
         position: absolute;
-        top: 100%;
+        top: calc(100% + 8px);
         left: 0;
         right: 0;
-        margin-top: 8px;
-        padding: 12px 16px;
-        background: #c53434ff;
-        border: 2px solid #ef4444;
-        border-radius: 8px;
-        color: #350101ff;
-        font-size: 0.9rem;
+        padding: 10px 16px;
+        background: rgba(220, 38, 38, 0.92);
+        border: 1px solid rgba(248, 113, 113, 0.5);
+        border-radius: 12px;
+        color: #ffffff;
+        font-size: 0.85rem;
         font-weight: 600;
+        letter-spacing: 0.3px;
         z-index: 1000;
-        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
-        animation: slideDown 0.3s ease;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+        animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     `;
 
     // Add CSS animation if not exists

@@ -37,6 +37,11 @@ except ImportError:
 # Initialize console
 console = Console()
 
+# UI Constants to prevent string literal duplication warnings
+STYLE_BOLD_GREEN = "bold green"
+LABEL_BACK_TO_MENU = "Back to Main Menu"
+LABEL_SELECT_OPTION = "Select option"
+
 def run_command(command, cwd=ROOT_DIR):
     """Utility to run a system command and print output."""
     try:
@@ -273,6 +278,7 @@ def _handle_git_choice(choice):
 def git_menu():
     """Git management menu with Orbit AI assistance."""
     while True:
+        console.clear()
         table = Table(title="[bold purple]Git Repository Controls (Powered by Orbit AI 🤖)[/bold purple]", show_header=True, header_style="bold magenta")
         table.add_column("Option", style="dim", width=6)
         table.add_column("Action", style="bold cyan")
@@ -337,17 +343,20 @@ def get_preferred_browser_config() -> dict:
     if os.path.exists(BROWSER_CHOICE_FILE):
         try:
             with open(BROWSER_CHOICE_FILE, 'r', encoding='utf-8') as f:
-                return json.load(f)
+                data = json.load(f)
+                if "auto_open" not in data:
+                    data["auto_open"] = True
+                return data
         except Exception:
             pass
-    return {"browser": "default", "incognito": False}
+    return {"browser": "default", "incognito": False, "auto_open": True}
 
-def set_preferred_browser_config(browser: str, incognito: bool):
+def set_preferred_browser_config(browser: str, incognito: bool, auto_open: bool = True):
     """Save user's preferred BhasaGrid browser configuration."""
     os.makedirs(os.path.dirname(BROWSER_CHOICE_FILE), exist_ok=True)
     try:
         with open(BROWSER_CHOICE_FILE, 'w', encoding='utf-8') as f:
-            json.dump({"browser": browser, "incognito": incognito}, f, indent=2)
+            json.dump({"browser": browser, "incognito": incognito, "auto_open": auto_open}, f, indent=2)
     except Exception as e:
         console.print(f"[bold red]Failed to save browser config:[/bold red] {e}")
 
@@ -363,11 +372,16 @@ def _get_browser_incognito_flags(browser: str) -> list:
         return ["--private"]
     return []
 
-def open_url_in_browser(url: str, force_incognito: bool = None) -> bool:
+def open_url_in_browser(url: str, force_incognito: bool = None, force_launch: bool = False) -> bool:
     """Opens a URL using BhasaGrid browser engine preferences."""
     config = get_preferred_browser_config()
     browser = config.get("browser", "default")
     incognito = config.get("incognito", False) if force_incognito is None else force_incognito
+    auto_open = config.get("auto_open", True)
+
+    if not auto_open and not force_launch:
+        console.print("[dim]ℹ️ Auto-open browser is disabled in settings. Skipping automatic tab launch.[/dim]")
+        return True
 
     if os.name != 'nt':
         try:
@@ -400,16 +414,18 @@ def configure_browser_menu():
     config = get_preferred_browser_config()
     current_browser = config.get("browser", "default").title()
     current_mode = "ENABLED 🔒" if config.get("incognito", False) else "DISABLED 🌐"
+    current_auto_open = "ENABLED 🚀" if config.get("auto_open", True) else "DISABLED ⏸️"
 
     console.print(Panel(
         f"[bold cyan]Current Preferred Browser:[/bold cyan] [bold white]{current_browser}[/bold white]\n"
-        f"[bold cyan]Incognito / Private Mode:[/bold cyan] [bold white]{current_mode}[/bold white]",
+        f"[bold cyan]Incognito / Private Mode:[/bold cyan] [bold white]{current_mode}[/bold white]\n"
+        f"[bold cyan]Auto-Open Server Browser Tab:[/bold cyan] [bold white]{current_auto_open}[/bold white]",
         title="[bold magenta]🌐 BhasaGrid Browser Configuration[/bold magenta]",
         border_style="magenta"
     ))
 
     table = Table(show_header=False, box=None)
-    table.add_column("Key", style="bold green")
+    table.add_column("Key", style=STYLE_BOLD_GREEN)
     table.add_column("Browser", style="white")
     table.add_row("1", "Default System Browser")
     table.add_row("2", "Google Chrome")
@@ -418,24 +434,30 @@ def configure_browser_menu():
     table.add_row("5", "Brave")
     table.add_row("6", "Opera")
     table.add_row("7", "Toggle Incognito/Private Mode")
-    table.add_row("8", "Open Live Server URL in Configured Browser")
-    table.add_row("B", "Back to Main Menu")
+    table.add_row("8", "Toggle Auto-Open Browser on Server Start")
+    table.add_row("9", "Open Live Server URL Now in Configured Browser")
+    table.add_row("B", LABEL_BACK_TO_MENU)
 
     console.print(table)
-    choice = Prompt.ask("Select option", choices=["1", "2", "3", "4", "5", "6", "7", "8", "b", "B"]).lower()
+    choice = Prompt.ask(LABEL_SELECT_OPTION, choices=["1", "2", "3", "4", "5", "6", "7", "8", "9", "b", "B"]).lower()
 
     browsers = {"1": "default", "2": "chrome", "3": "msedge", "4": "firefox", "5": "brave", "6": "opera"}
     if choice in browsers:
-        set_preferred_browser_config(browsers[choice], config.get("incognito", False))
-        console.print(f"[bold green]✔ Browser set to {browsers[choice].title()}[/bold green]")
+        set_preferred_browser_config(browsers[choice], config.get("incognito", False), config.get("auto_open", True))
+        console.print(f"[{STYLE_BOLD_GREEN}]✔ Browser set to {browsers[choice].title()}[/{STYLE_BOLD_GREEN}]")
     elif choice == "7":
         new_incognito = not config.get("incognito", False)
-        set_preferred_browser_config(config.get("browser", "default"), new_incognito)
+        set_preferred_browser_config(config.get("browser", "default"), new_incognito, config.get("auto_open", True))
         status = "ENABLED 🔒" if new_incognito else "DISABLED 🌐"
-        console.print(f"[bold green]✔ Incognito mode {status}[/bold green]")
+        console.print(f"[{STYLE_BOLD_GREEN}]✔ Incognito mode {status}[/{STYLE_BOLD_GREEN}]")
     elif choice == "8":
-        open_url_in_browser("http://localhost:8431/")
-        console.print("[bold green]✔ Opened http://localhost:8431/ in configured browser.[/bold green]")
+        new_auto_open = not config.get("auto_open", True)
+        set_preferred_browser_config(config.get("browser", "default"), config.get("incognito", False), new_auto_open)
+        status = "ENABLED 🚀" if new_auto_open else "DISABLED ⏸️"
+        console.print(f"[{STYLE_BOLD_GREEN}]✔ Auto-Open browser on server launch {status}[/{STYLE_BOLD_GREEN}]")
+    elif choice == "9":
+        open_url_in_browser("http://localhost:8431/", force_launch=True)
+        console.print(f"[{STYLE_BOLD_GREEN}]✔ Opened http://localhost:8431/ in configured browser.[/{STYLE_BOLD_GREEN}]")
 
 def open_terminal_menu():
     """BhasaGrid-style Terminal & Environment Management Menu."""
@@ -446,15 +468,15 @@ def open_terminal_menu():
     ))
 
     table = Table(show_header=False, box=None)
-    table.add_column("Key", style="bold green")
+    table.add_column("Key", style=STYLE_BOLD_GREEN)
     table.add_column("Action", style="white")
     table.add_row("1", "Open Command Prompt in Project Directory")
     table.add_row("2", "Open PowerShell in Project Directory")
     table.add_row("3", "Clear Terminal Screen")
-    table.add_row("B", "Back to Main Menu")
+    table.add_row("B", LABEL_BACK_TO_MENU)
 
     console.print(table)
-    choice = Prompt.ask("Select option", choices=["1", "2", "3", "b", "B"]).lower()
+    choice = Prompt.ask(LABEL_SELECT_OPTION, choices=["1", "2", "3", "b", "B"]).lower()
 
     if choice == "1":
         subprocess.Popen(["cmd", "/k", f"cd /d {ROOT_DIR}"], creationflags=subprocess.CREATE_NEW_CONSOLE)
@@ -466,51 +488,58 @@ def open_terminal_menu():
         os.system("cls" if os.name == "nt" else "clear")
 
 def start_server():
-    """Starts a local development server with auto-reload and auto-opens browser."""
-    port = _free_or_find_port(8431)
-    
-    try:
-        livereload_module = __import__('livereload')
-    except ImportError:
-        console.print("\n[bold yellow][📦] 'livereload' library not found. Installing it automatically...[/bold yellow]")
-        try:
-            subprocess.run([sys.executable, "-m", "pip", "install", "livereload"], check=True)
-            livereload_module = __import__('livereload')
-        except Exception as e:
-            console.print(f"[bold red]Failed to install livereload library:[/bold red] {e}")
-            console.print("[bold yellow]Falling back to standard python http.server (no auto-reload)...[/bold yellow]")
-            try:
-                threading.Thread(target=lambda: (time.sleep(1), open_url_in_browser(f"http://localhost:{port}/")), daemon=True).start()
-                subprocess.run([sys.executable, "-m", "http.server", str(port)], cwd=ROOT_DIR)
-            except KeyboardInterrupt:
-                console.print("\n[bold red][🛑] Server stopped.[/bold red]")
-            return
+    """Starts a local development server with clean URL support (extensionless URLs)."""
+    import http.server
+    import threading as _threading
 
-    # Automatically launch preferred browser after 1 second
-    threading.Thread(target=lambda: (time.sleep(1), open_url_in_browser(f"http://localhost:{port}/")), daemon=True).start()
+    port = _free_or_find_port(8431)
+
+    class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
+        """Serves files from ROOT_DIR with clean extensionless URL rewriting."""
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=ROOT_DIR, **kwargs)
+
+        def do_GET(self):
+            # Rewrite clean URLs: /contact → /contact.html
+            path = self.path.split('?')[0].split('#')[0]
+            if not path.endswith('/') and '.' not in path.split('/')[-1]:
+                candidate = os.path.join(ROOT_DIR, path.lstrip('/') + '.html')
+                if os.path.isfile(candidate):
+                    self.path = path + '.html'
+            super().do_GET()
+
+        def log_message(self, fmt, *args):
+            # Clean log output
+            status = args[1] if len(args) > 1 else '-'
+            color = STYLE_BOLD_GREEN if str(status).startswith('2') else "bold red"
+            console.print(f"  [{color}]{args[1]}[/{color}] {args[0]} {args[2] if len(args) > 2 else ''}", highlight=False)
+
+    # Auto-open browser after 0.8s
+    def _open_browser():
+        time.sleep(0.8)
+        open_url_in_browser(f"http://localhost:{port}/")
+
+    _threading.Thread(target=_open_browser, daemon=True).start()
 
     console.print(Panel(
         f"[bold green]🚀 Live development server starting...[/bold green]\n\n"
         f"URL: [bold underline]http://localhost:{port}/[/bold underline]\n"
-        f"Watching: [dim]HTML, CSS, JS modifications[/dim]\n\n"
+        f"Clean URLs: [bold cyan]ENABLED[/bold cyan] (/contact → contact.html)\n"
+        f"Serving: [dim]{ROOT_DIR}[/dim]\n\n"
         f"[bold red][Ctrl+C][/bold red] to stop the server & return to menu.",
-        title="[bold cyan]Hot-Reload Server[/bold cyan]",
+        title="[bold cyan]Dev Server (Clean URLs)[/bold cyan]",
         border_style="cyan"
     ))
-    
+
     try:
-        server = livereload_module.Server()
-        server.watch(os.path.join(ROOT_DIR, "*.html"))
-        server.watch(os.path.join(ROOT_DIR, "pages", "*.html"))
-        server.watch(os.path.join(ROOT_DIR, "assets", "css", "*.css"))
-        server.watch(os.path.join(ROOT_DIR, "assets", "js", "*.js"))
-        server.watch(os.path.join(ROOT_DIR, "assets", "js", "modules", "*.js"))
-        
-        server.serve(port=port, host="127.0.0.1", root=ROOT_DIR)
+        with http.server.ThreadingHTTPServer(("127.0.0.1", port), CleanURLHandler) as httpd:
+            httpd.serve_forever()
     except KeyboardInterrupt:
         console.print("\n[bold red][🛑] Server stopped.[/bold red]")
     except Exception as e:
-        console.print(f"[bold red]Error starting live server:[/bold red] {e}")
+        console.print(f"[bold red]Error starting server:[/bold red] {e}")
+
 
 def _select_pdf_from_root(pdf_files):
     """Prompts user to choose from list of PDF files."""
@@ -556,37 +585,109 @@ def manage_resume():
     except Exception as e:
         console.print(f"[bold red]Failed to copy resume file:[/bold red] {e}")
 
+def _restart_manager_process():
+    """Prompts user confirmation and restarts the Python manager process."""
+    confirm = Prompt.ask("\n[bold yellow]Are you sure you want to restart the Manager process?[/bold yellow]", choices=["y", "n"], default="y").lower()
+    if confirm == "y":
+        console.print("\n[bold cyan]🔄 Closing & Reopening Python Manager Process...[/bold cyan]\n")
+        time.sleep(0.3)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+    else:
+        console.print("[bold green]Restart cancelled.[/bold green]")
+
+def _manage_version_and_updates():
+    """BhasaGrid System Version & Cache Update Manager."""
+    constants_path = os.path.join(ROOT_DIR, "assets", "js", "constants.js")
+    sw_path = os.path.join(ROOT_DIR, "sw.js")
+    
+    current_version = "3.5"
+    if os.path.exists(constants_path):
+        with open(constants_path, 'r', encoding='utf-8') as f:
+            match = re.search(r"VERSION:\s*['\"]([^'\"]+)['\"]", f.read())
+            if match:
+                current_version = match.group(1)
+
+    console.print(Panel(
+        f"[bold cyan]Current Portfolio Version:[/bold cyan] [bold white]v{current_version}[/bold white]\n"
+        f"[bold cyan]Service Worker Cache:[/bold cyan] [bold white]portfolio-v{current_version}[/bold white]\n"
+        f"[bold cyan]Update System Status:[/bold cyan] [bold green]ACTIVE 🟢 (PWA Service Worker Controlled)[/bold green]",
+        title="[bold magenta]📦 BhasaGrid System Version & Update Manager[/bold magenta]",
+        border_style="magenta"
+    ))
+
+    table = Table(show_header=False, box=None)
+    table.add_column("Key", style=STYLE_BOLD_GREEN)
+    table.add_column("Action", style="white")
+    table.add_row("1", f"Bump Cache & System Version (Current: v{current_version})")
+    table.add_row("2", "Force Invalidate Service Worker Cache (sw.js)")
+    table.add_row("B", "Back to Main Menu")
+
+    console.print(table)
+    choice = Prompt.ask("Select option", choices=["1", "2", "b", "B"]).lower()
+
+    if choice == "1":
+        new_ver = Prompt.ask("Enter new version number (e.g. 3.6)", default="3.6").strip()
+        if new_ver:
+            # Update constants.js
+            if os.path.exists(constants_path):
+                with open(constants_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                content = re.sub(r"VERSION:\s*['\"][^'\"]+['\"]", f"VERSION: '{new_ver}'", content)
+                content = re.sub(r"CACHE_NAME:\s*['\"][^'\"]+['\"]", f"CACHE_NAME: 'portfolio-v{new_ver}'", content)
+                with open(constants_path, 'w', encoding='utf-8') as f:
+                    f.write(content)
+
+            # Update sw.js
+            if os.path.exists(sw_path):
+                with open(sw_path, 'r', encoding='utf-8') as f:
+                    sw_content = f.read()
+                sw_content = re.sub(r"const CACHE_NAME = ['\"][^'\"]+['\"]", f"const CACHE_NAME = 'portfolio-v{new_ver}'", sw_content)
+                sw_content = re.sub(r"const RUNTIME_CACHE = ['\"][^'\"]+['\"]", f"const RUNTIME_CACHE = 'portfolio-runtime-v{new_ver}'", sw_content)
+                with open(sw_path, 'w', encoding='utf-8') as f:
+                    f.write(sw_content)
+
+            console.print(Panel(f"[{STYLE_BOLD_GREEN}]✔ Successfully bumped system version to v{new_ver}! All users will be notified on next load. 🎉[/{STYLE_BOLD_GREEN}]", border_style="green"))
+    elif choice == "2" and os.path.exists(sw_path):
+        with open(sw_path, 'r', encoding='utf-8') as f:
+            sw_content = f.read()
+        # Touch timestamp in sw.js comment to trigger byte-for-byte update check
+        sw_content = re.sub(r"// Version [^\n]+", f"// Version {current_version} - Updated {time.strftime('%Y-%m-%d %H:%M:%S')}", sw_content)
+        with open(sw_path, 'w', encoding='utf-8') as f:
+            f.write(sw_content)
+        console.print(Panel(f"[{STYLE_BOLD_GREEN}]✔ Service Worker cache invalidated! Devices will fetch fresh code on next check.[/{STYLE_BOLD_GREEN}]", border_style="green"))
+
 def _handle_main_choice(choice: str, status_text: str) -> bool:
     """Dispatches main menu selections. Returns False if exiting."""
-    if choice == "1":
-        console.print(Panel(f"Current Status: {status_text}"))
-    elif choice == "2":
-        toggle_maintenance(enable=True)
-    elif choice == "3":
-        toggle_maintenance(enable=False)
-    elif choice == "4":
-        git_menu()
-    elif choice == "5":
-        manage_resume()
-    elif choice == "6":
-        start_server()
-    elif choice == "7":
-        configure_browser_menu()
-    elif choice == "8":
-        open_terminal_menu()
+    actions = {
+        "1": lambda: console.print(Panel(f"Current Status: {status_text}")),
+        "2": lambda: toggle_maintenance(enable=True),
+        "3": lambda: toggle_maintenance(enable=False),
+        "4": git_menu,
+        "5": manage_resume,
+        "6": start_server,
+        "7": configure_browser_menu,
+        "8": open_terminal_menu,
+        "10": _manage_version_and_updates,
+    }
+
+    if choice in actions:
+        actions[choice]()
     elif choice == "9":
         orbit_script = r"C:\BhasaGrid-Application-Project\tools\orbit_ai\orbit_ai.py"
         if os.path.exists(orbit_script):
             subprocess.run([sys.executable, orbit_script, "chat"], cwd=ROOT_DIR)
         else:
             console.print(f"[bold red]Orbit AI not found at {orbit_script}[/bold red]")
-    elif choice == "10":
+    elif choice in ["r", "R"]:
+        _restart_manager_process()
+    elif choice == "11":
         console.print("\n[bold yellow]Exiting Manager. Goodbye![/bold yellow]\n")
         return False
     return True
 
 def main():
     while True:
+        console.clear()
         status = get_maintenance_status()
         status_text = "[bold yellow]ACTIVE 🛠️[/bold yellow]" if status else "[bold green]INACTIVE 🟢[/bold green]"
         
@@ -616,11 +717,13 @@ def main():
         table.add_row("7", "🌐 Browser Settings & Options (BhasaGrid Engine)")
         table.add_row("8", "💻 Terminal & Shell Utilities (BhasaGrid Engine)")
         table.add_row("9", "🤖 Launch Orbit AI (Connected to BhasaGrid Engine)")
-        table.add_row("10", "Exit")
+        table.add_row("10", "📦 System Version & Cache Update Manager")
+        table.add_row("R", "🔄 Refresh & Restart Manager Process (close & reopen python)")
+        table.add_row("11", "Exit")
         
         console.print(table)
         
-        choice = Prompt.ask("Select an option", choices=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"])
+        choice = Prompt.ask("Select an option", choices=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "r", "R"]).lower()
         
         if not _handle_main_choice(choice, status_text):
             sys.exit(0)
