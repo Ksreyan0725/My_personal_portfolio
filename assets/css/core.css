@@ -1,3 +1,5 @@
+@import url('variable.css');
+
 /*
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║                            CORE.CSS - TABLE OF CONTENTS                      ║
@@ -162,85 +164,69 @@ section {
   outline-offset: 2px;
 }
 
-:root {
+/* ==========================================================================
+   BHASAGRID CENTRALIZED DESIGN SYSTEM — THEME COLOR VARIABLES
+   ==========================================================================
+   Edit color properties for BOTH Dark Mode and Light Mode from this single section!
+   ========================================================================== */
 
-  --bg-primary: #000000;
-  --bg-secondary: #1a1a1a;
-  --bg-secondary-rgb: 26, 26, 26;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --accent: #6366f1;
-  --accent-dark: #4f5bd5;
-  --accent-glow: rgba(99, 102, 241, 0.3);
+/* ==================== 1. DARK THEME (DEFAULT) ==================== */
+:root,
+[data-theme="dark"] {
+  /* Page & Base Backgrounds */
+  --bg-primary: #000000;                      /* Main page background (Obsidian Black) */
+  --bg-secondary: #1a1a1a;                    /* Secondary background (Dark Charcoal) */
+  --bg-secondary-rgb: 26, 26, 26;             /* Secondary background RGB channels */
 
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --border: rgba(255, 255, 255, 0.1);
+  /* Text Colors */
+  --text-primary: #ffffff;                    /* Main heading & body text color */
+  --text-secondary: #b0b0b0;                  /* Subtitles, dates, & muted text color */
 
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 2rem;
-  --space-xl: 4rem;
+  /* Brand Accent Colors */
+  --accent: #6366f1;                          /* Primary brand accent (Indigo) */
+  --accent-dark: #4f5bd5;                     /* Darker accent variant */
+  --accent-hover: #4f46e5;                    /* Accent hover state color */
+  --accent-glow: rgba(99, 102, 241, 0.35);    /* Brand glow shadow color */
 
-  /* Typography System */
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
+  /* Containers, Cards, & Surfaces */
+  --card-bg: rgba(255, 255, 255, 0.05);       /* Project, Certificate & Glass card background */
+  --border: rgba(255, 255, 255, 0.12);        /* Glass card & input border color */
+  --shadow: rgba(0, 0, 0, 0.4);               /* Container drop shadow color */
+  --input-bg: rgba(26, 26, 26, 0.7);          /* Form input background color */
 
-  /* Font Weights */
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-full: 9999px;
-
-  /* Animation Durations */
-  --transition-fast: 150ms;
-  --transition-normal: 300ms;
-  --transition-slow: 500ms;
-
-  /* Header Heights */
-  --nav-height: 48px;
-  --banner-height: 45px;
-  --header-height: calc(var(--nav-height) + var(--banner-height));
-
-  /* Ensure smooth animations */
-  scroll-behavior: smooth;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  /* Neumorphism 3D Bevel Shadows (Dark Mode) */
+  --neu-shadow-light: rgba(255, 255, 255, 0.05); /* 3D top-left light highlight shadow */
+  --neu-shadow-dark: rgba(0, 0, 0, 0.4);         /* 3D bottom-right dark shadow */
+  --neu-shadow-inset: rgba(0, 0, 0, 0.6);        /* 3D active click inset press shadow */
 }
 
-html {
-  height: auto;
-  min-height: 100%;
-  scroll-padding-top: var(--header-height);
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: auto;
-  -webkit-overflow-scrolling: touch;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* ==================== 2. LIGHT THEME ==================== */
 [data-theme="light"] {
-  --bg-primary: #e8e8e8;
-  --bg-secondary: #d5d5d5;
-  --bg-secondary-rgb: 255, 255, 255;
-  --text-primary: #2a2a2a;
-  --text-secondary: #5a5a5a;
-  --accent: #4f46e5;
-  --accent-glow: rgba(79, 70, 229, 0.25);
-  --card-bg: rgba(255, 255, 255, 0.95);
-  --border: rgba(0, 0, 0, 0.15);
+  /* Page & Base Backgrounds */
+  --bg-primary: rgba(255, 255, 255, 0.95);    /* Main page background (Translucent Milk White) */
+  --bg-secondary: #f1f5f9;                    /* Secondary background (Slate Light) */
+  --bg-secondary-rgb: 241, 245, 249;          /* Secondary background RGB channels */
+
+  /* Text Colors */
+  --text-primary: #2a2a2a;                    /* Main heading & body text color (Dark Charcoal) */
+  --text-secondary: #5a5a5a;                  /* Subtitles, dates, & muted text color */
+
+  /* Brand Accent Colors */
+  --accent: #4f46e5;                          /* Primary brand accent (Deep Indigo) */
+  --accent-dark: #4338ca;                     /* Darker accent variant */
+  --accent-hover: #4338ca;                    /* Accent hover state color */
+  --accent-glow: rgba(79, 70, 229, 0.25);    /* Brand glow shadow color */
+
+  /* Containers, Cards, & Surfaces */
+  --card-bg: #e8e8e8;                         /* Project, Certificate & Glass card background (Platinum Gray) */
+  --border: rgba(0, 0, 0, 0.12);              /* Container & input border color */
+  --shadow: rgba(0, 0, 0, 0.08);              /* Container drop shadow color */
+  --input-bg: rgba(255, 255, 255, 0.9);       /* Form input background color */
+
+  /* Neumorphism 3D Bevel Shadows (Light Mode) */
+  --neu-shadow-light: #ffffff;                /* 3D top-left white highlight shadow */
+  --neu-shadow-dark: rgba(0, 0, 0, 0.15);     /* 3D bottom-right soft dark shadow */
+  --neu-shadow-inset: rgba(0, 0, 0, 0.15);    /* 3D active click inset press shadow */
 }
 
 /* Hide Scrollbars (Keep Scroll Functionality) */
@@ -1066,14 +1052,20 @@ main > .section::after {
 }
 
 /* Reduce education section spacing */
+main.container {
+  padding-top: 10px !important;
+}
+
 #education {
-  margin: 10px 0;
+  margin: 0 !important;
+  padding-top: 0 !important;
   padding-bottom: 20px;
-  padding-top: 24px;
   position: relative;
 }
 
 #education .section-title {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
   margin-bottom: 15px;
 }
 
@@ -1127,69 +1119,181 @@ main > .section::after {
   border-radius: 1px;
 }
 
-/* Education cards - remove card styling, blend into background */
-/* Remove duplicate separator for education - using unified .section::after instead */
-#education::before {
-  display: none;
+/* ==================== EDUCATION CONCEPT SWITCHER BUTTONS ==================== */
+.edu-concept-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
-#education .card {
-  background: transparent;
-  padding: 15px 20px;
-  margin: 10px 0;
-  border-radius: 0;
-  border: none;
-  backdrop-filter: none;
-  box-shadow: none;
-  text-align: left;
+.edu-concept-btn {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
 }
 
-/* First card (BCA) - left side */
-#education .card:nth-child(2) {
-  max-width: 50%;
+.edu-concept-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
 }
 
-/* Second card (Class 12) - right side */
-#education .card:nth-child(3) {
-  max-width: 50%;
-  margin-left: auto;
-  text-align: right;
+.edu-concept-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* Third card (Class 10) - left side */
-#education .card:nth-child(4) {
-  max-width: 50%;
+/* ==================== CONCEPT 1: TERMINAL CODE LOG ==================== */
+#education[data-edu-concept="terminal"] {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  font-family: 'Fira Code', 'Courier New', monospace;
+  position: relative;
 }
 
-/* Responsive fixes for mobile */
-/* Responsive fixes for mobile */
-@media (max-width: 900px) {
-  /* Left cards: Full width, left aligned */
-  #education .card:nth-child(2),
-  #education .card:nth-child(4) {
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    text-align: left !important;
-  }
-
-  /* Right card (Class 12): Keep right aligned but wider */
-  #education .card:nth-child(3) {
-    max-width: 90% !important;
-    margin-left: auto !important;
-    margin-right: 0 !important;
-    text-align: right !important;
-  }
+#education[data-edu-concept="terminal"]::before {
+  content: "● ● ●  education_log.sh";
+  display: block !important;
+  color: #64748b;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 2px;
 }
 
-#education .card::before {
-  display: none;
+#education[data-edu-concept="terminal"] .card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 14px !important;
+  max-width: 100% !important;
+  text-align: left !important;
+  transition: all 0.25s ease !important;
 }
 
-#education .card:hover {
-  transform: none;
-  border-color: transparent;
-  box-shadow: none;
+#education[data-edu-concept="terminal"] .card::before {
+  content: "$ ";
+  display: inline-block !important;
+  color: #10b981;
+  font-weight: bold;
+}
+
+#education[data-edu-concept="terminal"] .card h3,
+#education[data-edu-concept="terminal"] .card strong {
+  color: #f8fafc !important;
+}
+
+#education[data-edu-concept="terminal"] .card p {
+  color: #cbd5e1 !important;
+}
+
+#education[data-edu-concept="terminal"] .card .date {
+  color: #818cf8 !important;
+}
+
+#education[data-edu-concept="terminal"] .card:hover {
+  background: rgba(99, 102, 241, 0.08) !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* ==================== CONCEPT 2: INSTITUTION & SKILL BADGES ==================== */
+#education[data-edu-concept="split"] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#education[data-edu-concept="split"]::before {
+  display: none !important;
+}
+
+#education[data-edu-concept="split"] .card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  padding: 20px 28px !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  text-align: left !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: var(--neu-shadow-light) -2px -2px 6px, var(--neu-shadow-dark) 4px 6px 14px !important;
+  transition: all 0.3s ease !important;
+}
+
+#education[data-edu-concept="split"] .card::before {
+  display: none !important;
+}
+
+#education[data-edu-concept="split"] .card:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 30px var(--accent-glow) !important;
+}
+
+/* ==================== CONCEPT 3: 3D FLIP CARDS ==================== */
+#education[data-edu-concept="flip"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+#education[data-edu-concept="flip"]::before {
+  display: none !important;
+}
+
+#education[data-edu-concept="flip"] .card {
+  background-color: var(--card-bg);
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 24px !important;
+  padding: 28px 24px !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  backdrop-filter: blur(16px) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  transform-style: preserve-3d;
+}
+
+#education[data-edu-concept="flip"] .card::before {
+  content: "🏅";
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+#education[data-edu-concept="flip"] .card:hover {
+  transform: translateY(-8px) rotateX(4deg) scale(1.02) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 20px 40px var(--accent-glow) !important;
 }
 
 #education .card h3 {
@@ -1200,8 +1304,9 @@ main > .section::after {
 }
 
 #education .card .date {
-  color: var(--text-secondary);
+  color: var(--accent);
   font-size: 0.85rem;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 

@@ -39,6 +39,8 @@ console = Console()
 
 # UI Constants to prevent string literal duplication warnings
 STYLE_BOLD_GREEN = "bold green"
+STYLE_BOLD_MAGENTA = "bold magenta"
+STYLE_BOLD_CYAN = "bold cyan"
 LABEL_BACK_TO_MENU = "Back to Main Menu"
 LABEL_SELECT_OPTION = "Select option"
 
@@ -279,9 +281,9 @@ def git_menu():
     """Git management menu with Orbit AI assistance."""
     while True:
         console.clear()
-        table = Table(title="[bold purple]Git Repository Controls (Powered by Orbit AI 🤖)[/bold purple]", show_header=True, header_style="bold magenta")
+        table = Table(title="[bold purple]Git Repository Controls (Powered by Orbit AI 🤖)[/bold purple]", show_header=True, header_style=STYLE_BOLD_MAGENTA)
         table.add_column("Option", style="dim", width=6)
-        table.add_column("Action", style="bold cyan")
+        table.add_column("Action", style=STYLE_BOLD_CYAN)
         
         table.add_row("1", "Check Repository Status (git status)")
         table.add_row("2", "Stage All Changes (git add .)")
@@ -656,6 +658,48 @@ def _manage_version_and_updates():
             f.write(sw_content)
         console.print(Panel(f"[{STYLE_BOLD_GREEN}]✔ Service Worker cache invalidated! Devices will fetch fresh code on next check.[/{STYLE_BOLD_GREEN}]", border_style="green"))
 
+def _show_help_menu():
+    """Displays simple explanations for all Manager options and workflows."""
+    console.print(Panel(
+        "[bold cyan]📖 BhasaGrid Manager — Interactive Quick Help & Documentation[/bold cyan]",
+        title="[bold green]Help & Feature Overview[/bold green]",
+        border_style="green"
+    ))
+
+    table = Table(show_header=True, header_style=STYLE_BOLD_MAGENTA, box=None)
+    table.add_column("Option", style="bold yellow", width=8)
+    table.add_column("Feature", style=STYLE_BOLD_CYAN, width=28)
+
+    table.add_row("1", "Check Maintenance Status", "Shows if maintenance mode redirect is currently ON or OFF in index.html.")
+    table.add_row("2", "Enable Maintenance Mode", "Redirects all site visitors to pages/maintenance.html during site updates.")
+    table.add_row("3", "Disable Maintenance Mode", "Removes redirects, making your main portfolio live again for visitors.")
+    table.add_row("4", "Git Repository Management", "Interactive Git hub: check status, stage files, run AI commits & push changes.")
+    table.add_row("5", "Upload/Update Resume", "Detects new PDF files in project root and updates assets/pdf/resume.pdf automatically.")
+    table.add_row("6", "Launch Live Server", "Starts local server (Port 8431) with clean extensionless URLs (/contact) & auto-open browser.")
+    table.add_row("7", "Browser Settings", "Set preferred browser (Chrome, Edge, Firefox, Brave), toggle incognito, or auto-open.")
+    table.add_row("8", "Terminal Utilities", "Quick shortcuts to launch CMD or PowerShell terminals directly in project root.")
+    table.add_row("9", "Launch Orbit AI", "Opens Orbit AI chat debugger connected to BhasaGrid application engine.")
+    table.add_row("10", "Version & Cache Manager", "Bump PWA version (v3.5 → v3.6) & force clear Service Worker cache on client devices.")
+    table.add_row("R", "Refresh & Restart Manager", "Closes and immediately re-executes Python process without closing terminal window.")
+    table.add_row("11", "Exit", "Safely terminates the Manager Python session.")
+
+    console.print(table)
+
+    console.print(Panel(
+        "[bold yellow]💡 Need further help or have custom questions?[/bold yellow]\n"
+        "If your question is not listed above, ask [bold cyan]Orbit AI 🤖[/bold cyan] directly for instant assistance!",
+        border_style="yellow"
+    ))
+
+    ask_ai = Prompt.ask("Ask Orbit AI directly now? [y/n]", choices=["y", "n"], default="n").lower()
+    if ask_ai == "y":
+        orbit_script = r"C:\BhasaGrid-Application-Project\tools\orbit_ai\orbit_ai.py"
+        if os.path.exists(orbit_script):
+            subprocess.run([sys.executable, orbit_script, "chat"], cwd=ROOT_DIR)
+        else:
+            console.print(f"[bold red]Orbit AI not found at {orbit_script}[/bold red]")
+            time.sleep(1.5)
+
 def _handle_main_choice(choice: str, status_text: str) -> bool:
     """Dispatches main menu selections. Returns False if exiting."""
     actions = {
@@ -678,6 +722,8 @@ def _handle_main_choice(choice: str, status_text: str) -> bool:
             subprocess.run([sys.executable, orbit_script, "chat"], cwd=ROOT_DIR)
         else:
             console.print(f"[bold red]Orbit AI not found at {orbit_script}[/bold red]")
+    elif choice in ["h", "H"]:
+        _show_help_menu()
     elif choice in ["r", "R"]:
         _restart_manager_process()
     elif choice == "11":
@@ -704,9 +750,9 @@ def main():
             border_style="green"
         ))
         
-        table = Table(show_header=True, header_style="bold magenta")
+        table = Table(show_header=True, header_style=STYLE_BOLD_MAGENTA)
         table.add_column("Option", style="dim", width=6)
-        table.add_column("Action", style="bold cyan")
+        table.add_column("Action", style=STYLE_BOLD_CYAN)
         
         table.add_row("1", "Check Maintenance Mode Status")
         table.add_row("2", "Enable Maintenance Mode")
@@ -718,12 +764,13 @@ def main():
         table.add_row("8", "💻 Terminal & Shell Utilities (BhasaGrid Engine)")
         table.add_row("9", "🤖 Launch Orbit AI (Connected to BhasaGrid Engine)")
         table.add_row("10", "📦 System Version & Cache Update Manager")
+        table.add_row("H", "📖 Manager Quick Help & Feature Overview")
         table.add_row("R", "🔄 Refresh & Restart Manager Process (close & reopen python)")
         table.add_row("11", "Exit")
         
         console.print(table)
         
-        choice = Prompt.ask("Select an option", choices=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "r", "R"]).lower()
+        choice = Prompt.ask("Select an option", choices=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "h", "H", "r", "R"]).lower()
         
         if not _handle_main_choice(choice, status_text):
             sys.exit(0)

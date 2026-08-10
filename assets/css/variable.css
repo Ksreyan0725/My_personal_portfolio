@@ -1,0 +1,64 @@
+/* ==========================================================================
+   BHASAGRID CENTRALIZED DESIGN SYSTEM — THEME COLOR VARIABLES (variables.css)
+   ==========================================================================
+   Edit color properties for BOTH Dark Mode and Light Mode from this single file!
+   ========================================================================== */
+
+/* ==================== 1. DARK THEME (DEFAULT) ==================== */
+:root,
+[data-theme="dark"] {
+  /* Page & Base Backgrounds */
+  --bg-primary: #000000;                      /* Main page background (Obsidian Black) */
+  --bg-secondary: #1a1a1a;                    /* Secondary background (Dark Charcoal) */
+  --bg-secondary-rgb: 26, 26, 26;             /* Secondary background RGB channels */
+
+  /* Text Colors */
+  --text-primary: #ffffff;                    /* Main heading & body text color */
+  --text-secondary: #b0b0b0;                  /* Subtitles, dates, & muted text color */
+
+  /* Brand Accent Colors */
+  --accent: #6366f1;                          /* Primary brand accent (Indigo) */
+  --accent-dark: #4f5bd5;                     /* Darker accent variant */
+  --accent-hover: #4f46e5;                    /* Accent hover state color */
+  --accent-glow: rgba(99, 102, 241, 0.35);    /* Brand glow shadow color */
+
+  /* Containers, Cards, & Surfaces */
+  --card-bg: rgba(255, 255, 255, 0.05);       /* Project, Certificate & Glass card background */
+  --border: rgba(255, 255, 255, 0.12);        /* Glass card & input border color */
+  --shadow: rgba(0, 0, 0, 0.4);               /* Container drop shadow color */
+  --input-bg: rgba(26, 26, 26, 0.7);          /* Form input background color */
+
+  /* Neumorphism 3D Bevel Shadows (Dark Mode - High Contrast Bevel) */
+  --neu-shadow-light: rgba(255, 255, 255, 0.12); /* 3D top-left bright rim highlight */
+  --neu-shadow-dark: rgba(0, 0, 0, 0.85);        /* 3D bottom-right deep drop shadow */
+  --neu-shadow-inset: rgba(0, 0, 0, 0.8);        /* 3D active click inset press shadow */
+}
+
+/* ==================== 2. LIGHT THEME ==================== */
+[data-theme="light"] {
+  /* Page & Base Backgrounds */
+  --bg-primary: rgba(255, 255, 255, 0.95);    /* Main page background (Translucent Milk White) */
+  --bg-secondary: #f1f5f9;                    /* Secondary background (Slate Light) */
+  --bg-secondary-rgb: 241, 245, 249;          /* Secondary background RGB channels */
+
+  /* Text Colors */
+  --text-primary: #2a2a2a;                    /* Main heading & body text color (Dark Charcoal) */
+  --text-secondary: #5a5a5a;                  /* Subtitles, dates, & muted text color */
+
+  /* Brand Accent Colors */
+  --accent: #4f46e5;                          /* Primary brand accent (Deep Indigo) */
+  --accent-dark: #4338ca;                     /* Darker accent variant */
+  --accent-hover: #4338ca;                    /* Accent hover state color */
+  --accent-glow: rgba(79, 70, 229, 0.25);    /* Brand glow shadow color */
+
+  /* Containers, Cards, & Surfaces */
+  --card-bg: #e8e8e8;                         /* Project, Certificate & Glass card background (Platinum Gray) */
+  --border: rgba(0, 0, 0, 0.12);              /* Container & input border color */
+  --shadow: rgba(0, 0, 0, 0.08);              /* Container drop shadow color */
+  --input-bg: rgba(255, 255, 255, 0.9);       /* Form input background color */
+
+  /* Neumorphism 3D Bevel Shadows (Light Mode) */
+  --neu-shadow-light: #ffffff;                /* 3D top-left white highlight shadow */
+  --neu-shadow-dark: rgba(0, 0, 0, 0.15);     /* 3D bottom-right soft dark shadow */
+  --neu-shadow-inset: rgba(0, 0, 0, 0.15);    /* 3D active click inset press shadow */
+}

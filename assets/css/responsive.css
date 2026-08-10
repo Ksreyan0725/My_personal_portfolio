@@ -1464,7 +1464,7 @@
     background: var(--accent-glow) !important;
     border-color: var(--accent) !important;
     box-shadow: 0 0 20px var(--accent-glow) !important;
-    transform: translateY(-1px) !important;
+    transform: none !important;
   }
 
   .desktop-settings-btn .settings-icon {
@@ -1613,49 +1613,42 @@
     gap: 30px;
   }
 
-  /* Profile Section - Grid layout: Photo LEFT | Content RIGHT */
+  /* Profile Section - Centered Column Layout */
   #home .profile-section {
     width: 100%;
     max-width: 750px;
-    display: grid;
-    grid-template-columns: 150px 1fr; /* Left: Photo (fixed) | Right: Content (flexible) */
-    grid-template-rows: min-content min-content min-content; /* Pack rows tightly */
-    align-content: center; /* Center the packed content vertically relative to photo */
-    gap: 0 40px; /* Balanced gap between photo and text */
-    align-items: center; /* Vertically center items */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     position: relative;
     top: auto;
     order: 1;
-    padding: 0 40px; /* Equal horizontal padding */
+    padding: 0;
     margin: 0 auto;
   }
 
-  /* Profile photo container - LEFT column, spans all 3 rows */
+  /* Profile photo container */
   #home .profile-section .profile-container {
-    grid-column: 1; /* ✅ Photo in Column 1 */
-    grid-row: 1 / 4;
-    margin-bottom: 0;
+    margin-bottom: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
   }
 
   /* Profile photo - Fixed size */
   #home .profile-section .profile-photo {
     width: 150px;
     height: 180px;
-    margin: 0;
+    margin: 0 auto;
     object-fit: cover;
   }
 
-  /* Name - RIGHT column, Row 1 */
+  /* Name */
   #home .profile-section .name {
-    grid-column: 2; /* ✅ Content in Column 2 */
-    grid-row: 1;
-    text-align: center; /* Center text horizontally */
+    text-align: center;
     margin: 0 0 10px 0;
-    align-self: end;
     font-size: 3rem;
     background: linear-gradient(135deg, #6366f1, #3b82f6, #06b6d4, #10b981, #f59e0b, #ec4899, #8b5cf6);
     -webkit-background-clip: text;
@@ -1664,27 +1657,21 @@
     white-space: normal;
   }
 
-  /* Tagline - RIGHT column, Row 2 */
+  /* Tagline */
   #home .profile-section .tagline {
-    grid-column: 2; /* ✅ Content in Column 2 */
-    grid-row: 2;
     text-align: center;
     margin: 0 0 15px 0;
     font-size: 1rem;
     white-space: normal;
-    align-self: center; /* Center vertically */
   }
 
-  /* Social links - RIGHT column, Row 3 */
+  /* Social links */
   #home .profile-section .contact-links {
-    grid-column: 2; /* ✅ Content in Column 2 */
-    grid-row: 3;
     justify-content: center;
-    margin: 0;
-    gap: 15px; /* Increased gap to prevent overlap */
+    margin: 0 auto;
+    gap: 15px;
     flex-wrap: wrap;
     display: flex;
-    align-self: center; /* Center vertically */
   }
 
   #home .profile-section .contact-links a {
@@ -2498,7 +2485,7 @@
     background: var(--accent-glow) !important;
     border-color: var(--accent) !important;
     box-shadow: 0 0 20px var(--accent-glow) !important;
-    transform: scale(1.05) !important;
+    transform: none !important;
   }
 
   .desktop-settings-btn .settings-icon {

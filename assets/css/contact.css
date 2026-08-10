@@ -50,16 +50,16 @@ body::-webkit-scrollbar,
 }
 
 [data-theme="light"] {
-  --bg-primary: #e8e8e8;
-  --bg-secondary: #d5d5d5;
+  --bg-primary: rgba(255, 255, 255, 0.95);
+  --bg-secondary: #f1f5f9;
   --text-primary: #2a2a2a;
   --text-secondary: #5a5a5a;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
   --accent-glow: rgba(79, 70, 229, 0.25);
-  --border: rgba(0, 0, 0, 0.15);
+  --border: rgba(0, 0, 0, 0.12);
   --shadow: rgba(0, 0, 0, 0.08);
-  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-bg: #e8e8e8;
   --input-bg: rgba(255, 255, 255, 0.9);
 }
 

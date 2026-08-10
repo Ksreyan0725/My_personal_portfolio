@@ -1,7 +1,7 @@
 // Service Worker for Portfolio PWA
 // Version 3.5 - Fixed cache paths
-const CACHE_NAME = 'portfolio-v3.6';
-const RUNTIME_CACHE = 'portfolio-runtime-v3.6';
+const CACHE_NAME = 'portfolio-v4.0';
+const RUNTIME_CACHE = 'portfolio-runtime-v4.0';
 
 // Critical resources for initial load (minimal set for fast install)
 const CORE_ASSETS = [

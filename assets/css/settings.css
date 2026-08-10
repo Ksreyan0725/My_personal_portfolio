@@ -33,7 +33,8 @@
     z-index: 2001;
     transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s step-end;
     box-shadow: 0 -8px 32px 0 rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    height: 70vh;
+    max-height: 85vh;
+    height: auto;
     border-top: 1px solid rgba(255, 255, 255, 0.45);
     display: flex;
     flex-direction: column;
@@ -155,9 +156,9 @@ body.no-scroll {
 }
 
 .setting-group {
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     background: var(--card-bg);
-    padding: 16px;
+    padding: 14px 16px;
     border-radius: 16px;
     border: 1px solid var(--border);
 }
@@ -195,6 +196,7 @@ body.no-scroll {
     border-radius: 9999px; /* Smooth half-circle track ends */
     padding: 3px;
     height: 48px;
+    box-sizing: border-box;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     align-items: center;
@@ -211,15 +213,17 @@ body.no-scroll {
 .theme-slider-indicator {
     position: absolute;
     top: 3px;
-    height: 40px; /* 46px inner channel height - 40px indicator = exactly 3px top & 3px bottom */
+    bottom: 3px;
+    height: calc(100% - 6px); /* Perfectly equal 3px top & 3px bottom padding within track */
     left: 3px;
     width: calc(33.333% - 2px);
+    box-sizing: border-box;
     /* 3D Convex Medicine Capsule Volume Gradient (Dark Mode Luminous) */
     background: linear-gradient(180deg, #818cf8 0%, #4f46e5 50%, #312e81 100%);
     border-radius: 9999px; /* Full half-circle medicine capsule ends */
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     /* 3D Luminous Capsule Shadow (Symmetrical Y-offset for equal optical balance) */
-    box-shadow: 0 0 12px rgba(99, 102, 241, 0.45), 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1.5px 1px rgba(255, 255, 255, 0.7), inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 6px rgba(99, 102, 241, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -1.5px 2px rgba(0, 0, 0, 0.45);
     z-index: 1;
 }
 
@@ -426,7 +430,8 @@ body.no-scroll {
 
 .version-info {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 8px;
+    padding-bottom: 8px;
     color: var(--text-secondary);
     font-size: 0.8rem;
 }
@@ -797,34 +802,71 @@ body.no-scroll {
     }
 }
 
-/* EMERGENCY FIX FOR DESKTOP SETTINGS BUTTON */
-/* This file ensures the desktop settings button is visible on desktop screens */
-/* Add this as the LAST stylesheet to override everything */
-
-/* Force show desktop settings button on screens >= 900px (desktops) */
-@media (min-width: 900px) {
-    .desktop-settings-btn,
-    button.desktop-settings-btn,
-    button#desktopSettingsBtn,
-    .settings-toggle.desktop-settings-btn {
-        display: flex !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        position: relative !important;
-        z-index: 1001 !important;
-        cursor: pointer !important;
-    }
+/* Neumorphism 3D Bevel Styling for Settings, Theme, & Search Icon Buttons (Preserving Native Shapes) */
+.desktop-settings-btn,
+button#desktopSettingsBtn,
+.settings-toggle,
+.theme-toggle,
+.search-icon-button,
+.mobile-search-icon {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 
+    -4px -4px 10px rgba(255, 255, 255, 0.05),
+    4px 4px 12px rgba(0, 0, 0, 0.4),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Force hide on tablet and mobile (below 900px) */
-@media (max-width: 899px) {
-    .desktop-settings-btn,
-    button.desktop-settings-btn,
-    button#desktopSettingsBtn,
-    .settings-toggle.desktop-settings-btn {
-        display: none !important;
-    }
+.desktop-settings-btn:hover,
+button#desktopSettingsBtn:hover,
+.settings-toggle:hover,
+.theme-toggle:hover,
+.search-icon-button:hover,
+.mobile-search-icon:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 
+    -2px -2px 6px rgba(255, 255, 255, 0.08),
+    2px 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 15px var(--accent-glow) !important;
+  transform: none !important;
+}
+
+/* Inset Neumorphic Press Effect on Active Click */
+.desktop-settings-btn:active,
+button#desktopSettingsBtn:active,
+.settings-toggle:active,
+.theme-toggle:active,
+.search-icon-button:active,
+.mobile-search-icon:active {
+  box-shadow: 
+    inset 3px 3px 6px rgba(0, 0, 0, 0.6),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.05) !important;
+  transform: scale(0.96) !important;
+}
+
+[data-theme="light"] .desktop-settings-btn,
+[data-theme="light"] button#desktopSettingsBtn,
+[data-theme="light"] .settings-toggle,
+[data-theme="light"] .theme-toggle,
+[data-theme="light"] .search-icon-button,
+[data-theme="light"] .mobile-search-icon {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 
+    -4px -4px 10px #ffffff,
+    4px 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="light"] .desktop-settings-btn:active,
+[data-theme="light"] button#desktopSettingsBtn:active,
+[data-theme="light"] .settings-toggle:active,
+[data-theme="light"] .theme-toggle:active,
+[data-theme="light"] .search-icon-button:active,
+[data-theme="light"] .mobile-search-icon:active {
+  box-shadow: 
+    inset 3px 3px 6px rgba(0, 0, 0, 0.15),
+    inset -3px -3px 6px #ffffff !important;
 }
 
 /* Ensure settings panel appears on tablet and desktop (768px+) */
