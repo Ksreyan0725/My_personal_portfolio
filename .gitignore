@@ -5,6 +5,10 @@
 
 # Virtual Environment
 venv/
+.venv/
+
+# VS Code Code Runner temp files
+**/tempCodeRunnerFile.py
 
 # ==================== Backup Files ====================
 # Exclude all backup files created by version update script

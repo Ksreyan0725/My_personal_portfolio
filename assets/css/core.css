@@ -1056,13 +1056,6 @@ main.container {
   padding-top: 10px !important;
 }
 
-#education {
-  margin: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 20px;
-  position: relative;
-}
-
 #education .section-title {
   margin-top: 0 !important;
   padding-top: 0 !important;
@@ -1153,173 +1146,93 @@ main.container {
   box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* ==================== CONCEPT 1: TERMINAL CODE LOG ==================== */
-#education[data-edu-concept="terminal"] {
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  font-family: 'Fira Code', 'Courier New', monospace;
-  position: relative;
-}
-
-#education[data-edu-concept="terminal"]::before {
-  content: "● ● ●  education_log.sh";
-  display: block !important;
-  color: #64748b;
-  font-size: 0.8rem;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  letter-spacing: 2px;
-}
-
-#education[data-edu-concept="terminal"] .card {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(99, 102, 241, 0.2) !important;
-  border-radius: 10px !important;
-  padding: 16px 20px !important;
-  margin-bottom: 14px !important;
-  max-width: 100% !important;
-  text-align: left !important;
-  transition: all 0.25s ease !important;
-}
-
-#education[data-edu-concept="terminal"] .card::before {
-  content: "$ ";
-  display: inline-block !important;
-  color: #10b981;
-  font-weight: bold;
-}
-
-#education[data-edu-concept="terminal"] .card h3,
-#education[data-edu-concept="terminal"] .card strong {
-  color: #f8fafc !important;
-}
-
-#education[data-edu-concept="terminal"] .card p {
-  color: #cbd5e1 !important;
-}
-
-#education[data-edu-concept="terminal"] .card .date {
-  color: #818cf8 !important;
-}
-
-#education[data-edu-concept="terminal"] .card:hover {
-  background: rgba(99, 102, 241, 0.08) !important;
-  border-color: #6366f1 !important;
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3) !important;
-}
-
-/* ==================== CONCEPT 2: INSTITUTION & SKILL BADGES ==================== */
-#education[data-edu-concept="split"] {
+/* ==================== EDUCATION SECTION (SIDE-BY-SIDE HORIZONTAL LAYOUT) ==================== */
+#education {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 20px;
+  position: relative;
 }
 
-#education[data-edu-concept="split"]::before {
+#education::before {
   display: none !important;
 }
 
-#education[data-edu-concept="split"] .card {
-  display: grid;
-  grid-template-columns: 1fr auto;
+#education .edu-card {
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   background: var(--card-bg) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 18px !important;
+  border-radius: 16px !important;
   padding: 20px 28px !important;
   margin: 0 !important;
   max-width: 100% !important;
-  text-align: left !important;
   backdrop-filter: blur(14px) !important;
   box-shadow: var(--neu-shadow-light) -2px -2px 6px, var(--neu-shadow-dark) 4px 6px 14px !important;
   transition: all 0.3s ease !important;
+  gap: 24px;
 }
 
-#education[data-edu-concept="split"] .card::before {
+#education .edu-card::before {
   display: none !important;
 }
 
-#education[data-edu-concept="split"] .card:hover {
+#education .edu-card:hover {
   border-color: var(--accent) !important;
-  transform: translateY(-3px) !important;
+  transform: translateY(-2px) !important;
   box-shadow: 0 10px 30px var(--accent-glow) !important;
 }
 
-/* ==================== CONCEPT 3: 3D FLIP CARDS ==================== */
-#education[data-edu-concept="flip"] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+/* Left Column: Title & Institution */
+.edu-card-left {
+  flex: 0 0 40%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-#education[data-edu-concept="flip"]::before {
-  display: none !important;
-}
-
-#education[data-edu-concept="flip"] .card {
-  background-color: var(--card-bg);
-  background: var(--card-bg) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 24px !important;
-  padding: 28px 24px !important;
-  margin: 0 !important;
-  max-width: 100% !important;
-  text-align: center !important;
-  backdrop-filter: blur(16px) !important;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15) !important;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  transform-style: preserve-3d;
-}
-
-#education[data-edu-concept="flip"] .card::before {
-  content: "🏅";
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 14px auto;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background-color: #000000;
-  color: #ffffff;
-  font-size: 1.2rem;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-}
-
-#education[data-edu-concept="flip"] .card:hover {
-  transform: translateY(-8px) rotateX(4deg) scale(1.02) !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 20px 40px var(--accent-glow) !important;
-}
-
-#education .card h3 {
+.edu-title {
   color: var(--text-primary);
-  font-size: 1.2rem;
-  margin-bottom: 5px;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
 }
 
-#education .card .date {
+.edu-institution {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Right Column: Date & Description */
+.edu-card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edu-date {
   color: var(--accent);
   font-size: 0.85rem;
   font-weight: 500;
-  margin-bottom: 8px;
+  font-style: italic;
 }
 
-#education .card p {
+.edu-desc {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.5;
-  margin: 5px 0;
-}
-
-#education .card strong {
-  color: var(--text-primary);
-  font-weight: 500;
+  margin: 0;
 }
 
 .card {

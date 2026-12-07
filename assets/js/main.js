@@ -104,20 +104,6 @@ function setupLazyLoading() {
             loadModule('./modules/settings.js', 'initSettings', 'Settings');
         }, { once: true });
     });
-
-    // Education concept switcher logic
-    const eduSection = document.getElementById('education');
-    const conceptBtns = document.querySelectorAll('.edu-concept-btn');
-    conceptBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const concept = btn.dataset.concept;
-            conceptBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (eduSection && concept) {
-                eduSection.dataset.eduConcept = concept;
-            }
-        });
-    });
 }
 
 // Initialize application (ES Module top-level await)

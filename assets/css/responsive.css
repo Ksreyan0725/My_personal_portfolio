@@ -569,8 +569,16 @@
   }
 
   /* Education section */
-  #education .card {
-    padding: 16px;
+  #education .edu-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+
+  .edu-card-left {
+    flex: 1 1 100%;
+    max-width: 100%;
   }
 
   /* Resume section */
